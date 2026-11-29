@@ -1,6 +1,21 @@
 # sed -i 's/\r$//' ~/shs/*.sh && chmod +x ~/shs/*.sh
 # sed -i 's/\r$//' ~/jobs/*.sh && chmod +x ~/jobs/*.sh
 
+# ===== Weekly jobs =====
+
+- name: purge-error-logs
+  command: "flask --app $HOME/www/python/src/app.py error-logs purge"
+  schedule: "0 3 * * 0"
+  image: python3.13
+  emails: none
+
+# Monday at 20:00
+- name: days7
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/db_work/days_7"
+  schedule: "0 20 * * 1"
+  image: python3.13
+  emails: none
+
 # ===== qids jobs (sequential, every 30 minutes) =====
 - name: qids1
   command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/td_other_qids/make_list all add"
@@ -77,14 +92,5 @@
 - name: copyrtt
   command: "~/data/copy.sh"
   schedule: "0 21 1,15 * *"
-  image: python3.13
-  emails: none
-
-# ===== Weekly jobs =====
-
-# Monday at 20:00
-- name: days7
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/db_work/days_7"
-  schedule: "0 20 * * 1"
   image: python3.13
   emails: none
