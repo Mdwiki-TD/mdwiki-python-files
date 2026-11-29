@@ -1,10 +1,6 @@
 #!/usr/bin/python3
 """
 
-python3 c9/pwb.py md_core/mdpy/copy_qids
-
-delete from qids q1 WHERE (q1.qid = '' OR q1.qid IS NULL) and EXISTS (SELECT 1 FROM qids q2 WHERE q1.title = q2.title and q2.qid != '')
-
 """
 
 import logging

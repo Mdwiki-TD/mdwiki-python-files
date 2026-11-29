@@ -144,7 +144,12 @@ def make_log(dad) -> None:
     te = f"= errors = \n{text_error}\n"
     te += f"= no errors = \n{text}\n"
 
-    mdwiki_api_call.page_put(newtext=te, summary="update", title="User:Mr. Ibrahem/Ourworldindatamirror", diff=False)
+    mdwiki_api_call.page_put(
+        newtext=te,
+        summary="update",
+        title="User:Mr. Ibrahem/Ourworldindatamirror",
+        diff=False,
+    )
 
 
 def main() -> None:
@@ -152,7 +157,11 @@ def main() -> None:
     global values
 
     if "read" in sys.argv:
-        listas = mdwiki_api_call.get_template_pages("Template:Ourworldindatamirror", namespace="0", limit="max")
+        listas = mdwiki_api_call.get_template_pages(
+            "Template:Ourworldindatamirror",
+            namespace="0",
+            limit="max",
+        )
 
         num = 0
 
