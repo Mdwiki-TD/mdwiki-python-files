@@ -1,8 +1,4 @@
-"""
-Usage:
-from md_core.p11143_bot.filter_helps import remove_in_db_elements
-
-"""
+""" """
 
 import logging
 

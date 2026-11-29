@@ -1,3 +1,7 @@
+"""
+REPLACED BY https://mdw.toolforge.org/jobs/fixref
+"""
+
 import re
 import sys
 

@@ -1,5 +1,7 @@
 #!/usr/bin/python3
-""" """
+"""
+REPLACED BY https://mdw.toolforge.org/jobs/fixref
+"""
 
 import logging
 import re

@@ -36,7 +36,7 @@
   emails: none
 
 - name: qids-p11143-bot
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py md_core/p11143_bot/bot all add addq"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py mdw/p11143_bot/bot all add addq"
   schedule: "31 1 * * *"
   image: python3.13
   emails: none

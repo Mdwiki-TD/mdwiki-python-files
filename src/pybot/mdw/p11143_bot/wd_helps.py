@@ -146,10 +146,3 @@ def fix_in_wd(merge_qids, qids) -> None:
             logger.info(f"True.. Added P11143:{md_title}")
         else:
             logger.info(f"Failed to add P11143:{md_title}")
-
-
-if __name__ == "__main__":
-    # python3 c9/pwb.py md_core/p11143_bot/wd_helps
-
-    op = make_in_wd_tab(limit=10)
-    logger.info("\n".join([f"{k}\t:\t{v}" for k, v in op.items()]))

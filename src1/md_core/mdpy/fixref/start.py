@@ -2,10 +2,11 @@
 """
 Change refs to newlines
 python3 c9/pwb.py md_core/mdpy/fixref
+
+REPLACED BY https://mdw.toolforge.org/jobs/fixref
 """
 
 import logging
-import os
 import sys
 
 from md_core.mdpy.fixref.fixref_text_new import fix_ref_template
@@ -13,11 +14,6 @@ from md_core_helps.apis import mdwiki_api_call
 from mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
-
-if os.getenv("HOME"):
-    public_html_dir = os.environ["HOME"] + "/public_html"
-else:
-    public_html_dir = "I:/MD_TOOLS/MDWIKI_MAIN_REPO/public_html"
 
 thenumbers = {1: 20000, "done": 0}
 
@@ -55,11 +51,6 @@ def main() -> None:
 
         if arg == "-number" and value.isdigit():
             thenumbers[1] = int(value)
-
-        if arg == "-file":
-            with open(f"{public_html_dir}/find/{value.strip()}", "r", encoding="utf8") as f:
-                text = f.read()
-            List = [x.strip() for x in text.split("\n") if x.strip() != ""]
 
         if arg == "allpages":
             List = mdwiki_api_call.get_all_pages("")

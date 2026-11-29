@@ -1,8 +1,8 @@
 """
 Usage:
 
-python3 c9/pwb.py md_core/p11143_bot/bot -others
-python3 c9/pwb.py md_core/p11143_bot/bot -td
+python c9/pwb.py mdw/p11143_bot/bot -others
+python c9/pwb.py mdw/p11143_bot/bot -td
 
 USED IN mdwiki-jobs.yaml
 """
@@ -12,10 +12,10 @@ import sys
 from typing import Any
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from md_core.p11143_bot.filter_helps import remove_in_db_elements
-from md_core.p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
+from mdw.p11143_bot.filter_helps import remove_in_db_elements
+from mdw.p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
 
-from pybot.db.mdapi_sql.services import sql_for_mdwiki
+from db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +35,6 @@ def duplicate(merge_qids) -> None:
 
     if va_tab_x:
         logger.info(f"len of va_tab_x: {len(va_tab_x)}")
-
         for va, qs in va_tab_x.items():
             logger.info(f"va:{va}, qs:{qs}")
 
