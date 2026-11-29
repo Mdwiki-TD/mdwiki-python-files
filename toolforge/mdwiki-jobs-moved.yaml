@@ -28,3 +28,10 @@
   schedule: "20 8 * * *"
   image: python3.13
   emails: none
+
+# daily at 10:00
+- name: cach-jobs3
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/wd_works/recheck"
+  schedule: "0 50 * * *"
+  image: python3.13
+  emails: none

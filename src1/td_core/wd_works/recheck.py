@@ -176,9 +176,6 @@ def start() -> None:
     dodo_sql()
 
     for lange in targets_done:
-        # logger.info( ' ================================ ')
-
-        # if "sql" in sys.argv:
         do_it_sql(lange, targets_done[lange])
 
     mdwiki_empty_qids = {}
