@@ -5,7 +5,7 @@ It includes functions for filtering and processing page titles, checking page ex
 retrieving and modifying page content, and adding tags based on QIDs.
 
 Usage:
-    python3 c9/pwb.py md_core/unlinked_wb/bot
+    python3 c9/pwb.py mdw/unlinked_wb/bot
 
 USED IN mdwiki-jobs.yaml
 """
@@ -14,7 +14,7 @@ import logging
 import re
 import sys
 
-from md_core.unlinked_wb.hlps import get_pages_in_use, get_qids
+from mdw.unlinked_wb.hlps import get_pages_in_use, get_qids
 from md_core_helps.bots.check_title import valid_title
 from mdwiki_api.mdwiki_page import NewApi, md_MainPage
 

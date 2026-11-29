@@ -12,7 +12,7 @@ import logging
 import sys
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from md_core.unlinked_wb.bot import work_un
+from mdw.unlinked_wb.bot import work_un
 from td_core.td_other_qids.qids_help import (
     check_qids,
     get_o_qids_new,

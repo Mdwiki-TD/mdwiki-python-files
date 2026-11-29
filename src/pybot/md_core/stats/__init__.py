@@ -1,5 +1,4 @@
 """
-python3 c9/pwb.py md_core/stats/qids
 
 python3 c9/pwb.py md_core/stats/sitelinks
 

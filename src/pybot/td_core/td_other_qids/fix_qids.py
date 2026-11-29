@@ -11,7 +11,7 @@ import logging
 import sys
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from md_core.unlinked_wb.bot import work_un
+from mdw.unlinked_wb.bot import work_un
 from md_core_helps.apis import cat_cach, wikidataapi
 from md_core_helps.bots.check_title import valid_title
 

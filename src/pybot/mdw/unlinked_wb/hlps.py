@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from md_core.unlinked_wb.hlps import get_pages_in_use, get_qids
+from mdw.unlinked_wb.hlps import get_pages_in_use, get_qids
 
 """
 

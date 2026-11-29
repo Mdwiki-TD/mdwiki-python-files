@@ -1,5 +1,4 @@
 """
-python3 c9/pwb.py md_core/fix_cs1/bot
 
 """
 
