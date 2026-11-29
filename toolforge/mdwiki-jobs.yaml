@@ -3,85 +3,76 @@
 
 # ===== Weekly jobs =====
 
-- name: purge-error-logs
-  command: "flask --app $HOME/www/python/src/app.py error-logs purge"
-  schedule: "0 3 * * 0"
-  image: python3.13
-  emails: none
-
 # Monday at 20:00
 - name: days7
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/db_work/days_7"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/days_7.py"
   schedule: "0 20 * * 1"
   image: python3.13
   emails: none
 
 # ===== qids jobs (sequential, every 30 minutes) =====
 - name: qids1
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/td_other_qids/make_list all add"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/td_other_qids/make_list.py all add"
   schedule: "1 0 * * *"
   image: python3.13
   emails: none
 
 - name: qids-redirects
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/mdpages/find_qids redirects add && $HOME/www/python/venv/bin/python3 c9/pwb.py td_core/db_work/get_red"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/mdpages/find_qids.py redirects add"
   schedule: "31 0 * * *"
   image: python3.13
   emails: none
 
+- name: qids-redirects-2
+  command: " $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/get_red.py"
+  schedule: "50 0 * * *"
+  image: python3.13
+  emails: none
+
 - name: fix-qids
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/td_other_qids/fix_qids fix all"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/td_other_qids/fix_qids.py fix all"
   schedule: "1 1 * * *"
   image: python3.13
   emails: none
 
 - name: qids-p11143-bot
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py mdw/p11143_bot/bot all add addq"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/mdw/p11143_bot/bot.py all add addq"
   schedule: "31 1 * * *"
   image: python3.13
   emails: none
 
 - name: qids-unlinked-wb
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py mdw/unlinked_wb/bot"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/mdw/unlinked_wb/bot.py"
   schedule: "1 2 * * *"
   image: python3.13
   emails: none
 
 # ===== Other jobs spread across the day =====
 
-# sql backup - daily at 03:15
-# tfj run dbbackup --image mariadb --command "$HOME/jobs/db_backup_gzip.sh"
-- name: backup
-  command: "$HOME/jobs/db_backup_gzip.sh"
-  schedule: "15 3 * * *"
-  image: mariadb
-  emails: none
-
 # daily at 10:00
 - name: cach-jobs2
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/db_work/check_titles"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/check_titles.py"
   schedule: "0 10 * * *"
   image: python3.13
   emails: none
 
 # daily at 12:30
 - name: fixusers
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/fix_user_pages/bot"
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/fix_user_pages/bot.py"
   schedule: "30 12 * * *"
   image: python3.13
   emails: none
 
-# rm $HOME/cookies/* -v - daily at 14:00
-- name: rmv
-  command: "rm $HOME/cookies/* -v"
-  schedule: "0 14 * * *"
-  image: bullseye
+# find old pages - daily at 16:00
+- name: updates-1
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/md_core/updates/io.py"
+  schedule: "0 16 * * *"
+  image: python3.13
   emails: none
 
-# find old pages - daily at 16:00
-- name: updates
-  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py md_core/updates/io && $HOME/www/python/venv/bin/python3 c9/pwb.py md_core/updates/listo"
-  schedule: "0 16 * * *"
+- name: updates-2
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py pybot/md_core/updates/listo.py"
+  schedule: "0 20 * * *"
   image: python3.13
   emails: none
 
@@ -93,4 +84,27 @@
   command: "~/data/copy.sh"
   schedule: "0 21 1,15 * *"
   image: python3.13
+  emails: none
+
+# =====  =====
+
+- name: purge-error-logs
+  command: "flask --app $HOME/www/python/src/app.py error-logs purge"
+  schedule: "0 3 * * 0"
+  image: python3.13
+  emails: none
+
+# rm $HOME/cookies/* -v - daily at 14:00
+- name: rmv
+  command: "rm $HOME/cookies/* -v"
+  schedule: "0 14 * * *"
+  image: bullseye
+  emails: none
+
+# sql backup - daily at 03:15
+# tfj run dbbackup --image mariadb --command "$HOME/jobs/db_backup_gzip.sh"
+- name: backup
+  command: "$HOME/jobs/db_backup_gzip.sh"
+  schedule: "15 3 * * *"
+  image: mariadb
   emails: none

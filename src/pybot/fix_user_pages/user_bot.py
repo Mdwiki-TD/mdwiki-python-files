@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 """
-from td_core.fix_user_pages.user_bot import get_new_user
 """
 
 import logging

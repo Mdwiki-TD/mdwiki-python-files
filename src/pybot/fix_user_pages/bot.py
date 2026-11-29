@@ -10,6 +10,7 @@ python3 c9/pwb.py td_core/fix_user_pages/bot test -lang:ar
 python3 c9/pwb.py td_core/fix_user_pages/bot addall
 
 USED IN mdwiki-jobs.yaml
+
 """
 
 import copy
@@ -20,9 +21,8 @@ import tqdm
 from db.mdapi_sql.services import sql_for_mdwiki
 from td_core.db_work.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 
-# from td_core.fix_user_pages.fix_it_db import work_in_new_tabs_to_db
-from td_core.fix_user_pages.fix_it_db_new import work_in_new_tabs_to_db_new
-from td_core.fix_user_pages.user_bot import get_new_user
+from fix_user_pages.fix_it_db_new import work_in_new_tabs_to_db_new
+from fix_user_pages.user_bot import get_new_user
 
 logger = logging.getLogger(__name__)
 
@@ -199,16 +199,6 @@ def start() -> None:
 
     for lang, tabs in titles_by_lang.items():
         work_in_titles(lang, tabs)
-
-    """
-    logger.info(f"len of to_set {len(to_set)}")
-
-    for new_target, tab in to_set.items():
-        work_in_to_set(new_target, tab)
-
-    # work_in_new_tabs_to_db(new_tabs_to_db)
-
-    work_in_new_tabs_to_db_new(new_tabs_to_db)"""
 
 
 if __name__ == "__main__":
