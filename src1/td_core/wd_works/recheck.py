@@ -173,25 +173,36 @@ def work_with_2_qids(oldq, new_q) -> None:
 
 def start() -> None:
 
+    """
+    Main function that orchestrates the process of checking and merging QIDs between different Wikipedia language editions.
+    It handles SQL operations, processes targets, checks QIDs, and performs merges where necessary.
+    """
+    # Execute initial SQL operation
     dodo_sql()
 
+    # Process each language target that has been completed
     for lange in targets_done:
         do_it_sql(lange, targets_done[lange])
 
+    # Initialize dictionaries and lists for tracking QIDs and empty targets
     mdwiki_empty_qids = {}
     qids_to_merge = {}
     empty_qid_target = []
 
+    # Iterate through each target and its corresponding table data
     for target, target_tab in wd_tt.items():
         mdtitle = target_tab["mdtitle"]
         lang = target_tab["lang"]
 
+        # Get QIDs for the target and its corresponding mdwiki page
         qid_target = target_tab["qid"]
         qid_mdwiki = en_to_md.mdtitle_to_qid.get(mdtitle, "")
 
+        # Get alternative title and its QID
         tit2 = en_to_md.enwiki_to_mdwiki.get(mdtitle, "")
         qid_2 = en_to_md.mdtitle_to_qid.get(tit2, "")
 
+        # Format a line for logging purposes
         line22 = f"{lang}:{target}:{qid_target}"
 
         # logger.info( 'recheck: target:%s, lang:%s' % (target,lang) )
