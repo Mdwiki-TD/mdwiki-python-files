@@ -6,6 +6,7 @@ python3 c9/pwb.py td_core/copy_data/sitelinks
 
 tfj run sitelinks --image python3.9 --command "$HOME/local/bin/python3 c9/pwb.py td_core/copy_data/sitelinks"
 
+REPLACED BY update_all_qids_exists/worker.py
 """
 
 import json

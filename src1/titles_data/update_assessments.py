@@ -3,7 +3,7 @@
 Fetch article importance ratings from English Wikipedia (WikiProject Medicine)
 and store them in the `assessments` table of the mdwiki database.
 
-USED IN mdwiki-jobs.yaml
+REPLACED BY update_assessments/worker.py
 """
 
 import logging

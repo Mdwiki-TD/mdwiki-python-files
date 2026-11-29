@@ -3,7 +3,7 @@
 Fetch yearly page views of the translated pages in every language edition
 and store them in the `views_new` table of the mdwiki database.
 
-USED IN mdwiki-jobs.yaml
+REPLACED BY update_views_new/worker.py
 """
 
 import logging

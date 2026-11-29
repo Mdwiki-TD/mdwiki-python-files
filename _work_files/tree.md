@@ -3,6 +3,12 @@ src/
 │
 ├── pybot/
 │   │
+│   ├── api_services/
+│   │   ├── __init__.py
+│   │   ├── http_client.py
+│   │   ├── http_client_helper.py
+│   │   └── wikisite_client.py
+│   │
 │   ├── db/
 │   │   │
 │   │   ├── analytics/
@@ -239,12 +245,6 @@ src/
 │   │   │
 │   │   ├── __init__.py
 │   │   └── td_dirs.py
-│   │
-│   ├── titles_data/
-│   │   ├── countrefs_and_words.py
-│   │   ├── enwiki_views.py
-│   │   ├── sqlviews_new.py
-│   │   └── update_assessments.py
 │   │
 │   └── __init__.py
 │

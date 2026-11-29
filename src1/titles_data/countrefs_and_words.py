@@ -3,7 +3,7 @@
 Count references and words (in the lead and in the whole article) for every
 mdwiki article, and store the counts in the `refs_counts` and `words` tables.
 
-USED IN mdwiki-jobs.yaml
+REPLACED BY update_refs_words/worker.py
 """
 
 from __future__ import annotations

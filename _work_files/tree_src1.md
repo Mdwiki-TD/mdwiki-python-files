@@ -375,6 +375,12 @@ src1/
 │       │
 │       └── lead.py
 │
+├── titles_data/
+│   ├── countrefs_and_words.py
+│   ├── enwiki_views.py
+│   ├── sqlviews_new.py
+│   └── update_assessments.py
+│
 ├── wprefs/
 │   │
 │   ├── bots/

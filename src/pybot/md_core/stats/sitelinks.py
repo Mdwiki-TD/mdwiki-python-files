@@ -3,6 +3,7 @@ python3 c9/pwb.py md_core/stats/sitelinks ask
 
 tfj run stats1 --image python3.9 --command "$HOME/local/bin/python3 c9/pwb.py md_core/stats/sitelinks"
 
+REPLACED BY update_all_qids_exists/worker.py
 """
 
 import json
@@ -32,7 +33,6 @@ def get_sitelinks(qs_list, lena: int = 300):
     params_wd = {
         "action": "wbgetentities",
         "format": "json",
-        # "ids": ,
         "redirects": "yes",
         "props": "sitelinks",
         "utf8": 1,

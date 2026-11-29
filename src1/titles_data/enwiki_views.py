@@ -3,7 +3,7 @@
 Fetch article page views from English Wikipedia and store them
 in the `enwiki_pageviews` table of the mdwiki database.
 
-USED IN mdwiki-jobs.yaml
+REPLACED BY update_enwiki_views/worker.py
 """
 
 import logging
