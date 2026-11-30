@@ -5,19 +5,15 @@ python3 c9/pwb.py priorviews/add_blame_to_tra
 """
 
 import json
-
-
 import logging
 import sys
 from pathlib import Path
 
-from md_core_helps.one_time.priorviews.bots import helps
-from md_core_helps.one_time.priorviews.find.find_blame import new_data
-from md_core_helps.one_time.priorviews.lists.translators import tra_by_lang
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.md_core_helps.one_time.priorviews.find.find_blame import new_data
+from src.pybot.md_core_helps.one_time.priorviews.lists.translators import tra_by_lang
 
 logger = logging.getLogger(__name__)
-
-
 
 
 Dir = Path(__file__).parent
@@ -30,7 +26,6 @@ def add_to_translators() -> None:
     new = 1
     dd = 1
     for lang, titles in new_data.items():
-
         if lang not in tra_by_lang:
             tra_by_lang[lang] = {}
 
@@ -48,9 +43,7 @@ def add_to_translators() -> None:
 
         # logger.info(f'lang:{lang} found {len(titles_bots)} bots, {len(titles_no_bots)} no bots')
 
-
         for title, user in titles_no_bots.items():
-
             if user.lower().endswith("bot"):
                 sk += 1
                 # logger.info(f'{sk} skip bots: {lang=}, {title=}, {user=}')
@@ -68,7 +61,6 @@ def add_to_translators() -> None:
             elif in_ != user:
                 dd += 1
                 logger.info(f"{dd=} skip, userin: {in_=}, new: {user}")
-
 
     file = f"{Dir}/lists/translators_mdwiki_langs.json"
 
@@ -91,18 +83,13 @@ def sea55() -> None:
                 logger.error(f"{n=}/{len(titls)} {lang=}, {title=}")
                 new_data[lang][title.lower()] = ""
 
-
     file = f"{Dir}/lists/blames.json"
 
     # with open(file, "w", encoding="utf-8") as zf:   json.dump(new_data, zf, ensure_ascii=False)
     helps.dump_data(file, new_data)
 
 
-
-
-
 if __name__ == "__main__":
-
     if "sea55" in sys.argv:
         sea55()
     else:

@@ -9,12 +9,9 @@ import logging
 import sys
 from pathlib import Path
 
-from mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
-
-
-
 
 
 section_langs_views = {}
@@ -26,11 +23,9 @@ def make_lang_text(mdtitle, langlinks, langs_keys_sorted):
     lang_text = ""
     u = 0
 
-
     if "test1" in sys.argv:
         print("mdtitle:", mdtitle)
         print("langlinks:", langlinks)
-
 
     for lang in langs_keys_sorted:
         u += 1
@@ -171,7 +166,6 @@ def start() -> None:
     if not exists:
         create = page.create(text=ntext, summary="update")
     else:
-
         text = page.get_text()
         save_page = page.save(newtext=ntext, summary="update", nocreate=1, minor="")
 

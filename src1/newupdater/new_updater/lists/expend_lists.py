@@ -1,4 +1,3 @@
-
 main_temps_list = [
     "drugbox",
     "Speciesbox",
@@ -62,4 +61,3 @@ dup_params = {
 }
 
 dup_params["infobox medical condition (new)"] = dup_params["infobox medical condition"]
-

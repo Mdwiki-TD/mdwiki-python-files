@@ -9,9 +9,10 @@ import logging
 import sys
 from pathlib import Path
 
-from mdwiki_api.mdwiki_page import CatDepth
-from mdwiki_api.wiki_page import mainpage
 from newapi import change_codes
+
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.mdwiki_api.wiki_page import mainpage
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +55,6 @@ def get_lang_links(md_links):
     n = 0
 
     for x in md_links:
-
         n += 1
 
         if "new" in sys.argv and len(lang_links.get(x, {}).get("langs", {})) > 0:
@@ -90,11 +90,9 @@ def get_lang_links(md_links):
         logger.info(f"en:{title}, \n\tlanglinks: {len(langlinks)}")
 
         for lang, tit in langlinks.items():
-
             lang = change_codes.get(lang) or lang
 
             lang_links[title]["langs"][lang] = tit
-
 
     with open(f"{Dir}/lists/lang_links.json", "w", encoding="utf-8") as f:
         json.dump(lang_links, f, ensure_ascii=False, indent=2)

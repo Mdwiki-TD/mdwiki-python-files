@@ -11,10 +11,10 @@ import sys
 
 import requests
 
-from md_core_helps.apis import mdwiki_api_call
-from md_core_helps.bots import py_tools
-from md_core_helps.bots.check_title import valid_title
-from mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.md_core_helps.bots import py_tools
+from src.pybot.md_core_helps.bots.check_title import valid_title
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 
@@ -194,7 +194,6 @@ def main() -> None:
         # python red.py -file:mdwiki/list.txt
         # python3 red.py -file:mdwiki/list.txt
         if arg == "-file":
-
             # if value == 'redirectlist.txt' :
 
             with open(value, "r", encoding="utf8") as text2:
@@ -211,13 +210,11 @@ def main() -> None:
             for x in ccc:
                 pages.append(x)
 
-
     start_done = starts
     okay = True
 
     if starts == "all":
         while okay:
-
             if starts == start_done:
                 okay = False
 
@@ -236,7 +233,6 @@ def main() -> None:
         for num, page in enumerate(listen, start=1):
             work(page, num, len(listen))
 
-
     list = []
 
     if newpages != "":
@@ -252,7 +248,6 @@ def main() -> None:
 
     if starts == "all":
         while okay:
-
             if starts == start_done:
                 okay = False
 
@@ -268,7 +263,6 @@ def main() -> None:
     elif starts != "":
         # while start_done != starts :
         while okay:
-
             if starts == start_done:
                 okay = False
 

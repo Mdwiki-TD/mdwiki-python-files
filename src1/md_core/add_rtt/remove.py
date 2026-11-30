@@ -5,10 +5,9 @@ python3 c9/pwb.py md_core/add_rtt/remove
 
 """
 
-
 import logging
 
-from mdwiki_api.mdwiki_page import CatDepth, NewApi, md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth, NewApi, md_MainPage
 
 logger = logging.getLogger(__name__)
 

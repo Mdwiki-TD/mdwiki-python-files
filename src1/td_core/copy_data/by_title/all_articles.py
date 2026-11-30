@@ -5,9 +5,10 @@ REPLACED BY update_category_members/worker.py
 """
 
 import logging
-from db.mdapi_sql.services import sql_for_mdwiki
-from db.to_sql_new import insert_dict
-from mdwiki_api.mdwiki_page import CatDepth
+
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.to_sql_new import insert_dict
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +20,6 @@ def add_category_members_to_sql(to_add_category_members) -> None:
     db_category_members = sql_for_mdwiki.get_db_category_members()
 
     for category, titles_from_mdwiki in to_add_category_members.items():
-
         cats_in_db = db_category_members.get(category, [])
 
         not_in = [
@@ -52,7 +52,6 @@ def main() -> None:
     to_add_category_members = {}
 
     for cat in cats.keys():
-
         is_video_cat = cat in videos_cats or "video" in cat.lower()
         onlyns = 3000 if is_video_cat else ""
         ns = 3000 if is_video_cat else 0

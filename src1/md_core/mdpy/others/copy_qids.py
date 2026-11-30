@@ -1,13 +1,11 @@
 #!/usr/bin/python3
-"""
-
-"""
+""" """
 
 import logging
 from pathlib import Path
 
-from db.mdapi_sql.services import sql_for_mdwiki, sql_qids
-from md_core_helps.bots import en_to_md
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki, sql_qids
+from src.pybot.md_core_helps.bots import en_to_md
 
 logger = logging.getLogger(__name__)
 

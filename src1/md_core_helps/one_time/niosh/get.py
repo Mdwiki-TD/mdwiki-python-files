@@ -6,13 +6,11 @@ python3 c9/pwb.py niosh/get write ask
 """
 
 import json
-
-
 import logging
 import sys
 from pathlib import Path
 
-from mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 
@@ -137,9 +135,6 @@ def run(x, urls) -> None:
     write_to_mdwiki(by_title, x)
 
 
-
-
-
 for x, urls in data.items():
     run(x, urls)
     # break
@@ -161,4 +156,3 @@ logger.info(f"wrote {file4}")
 write_to_mdwiki(by_title_all, "all")
 
 write_main()
-

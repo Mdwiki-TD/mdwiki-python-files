@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.wikiblame.bot import get_blame #first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
+from src.pybot.md_core_helps.one_time.wikiblame.bot import get_blame #first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
 
 """
 
@@ -110,7 +110,6 @@ def get_blame(params):
     first = scraper.in_first
 
     return first, result
-
 
 
 if __name__ == "__main__":

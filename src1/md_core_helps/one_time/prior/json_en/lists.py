@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.prior.json_en.lists import json_en_all
+from src.pybot.md_core_helps.one_time.prior.json_en.lists import json_en_all
 # tab = json_en_all.get(en, {})# {'extlinks': extlinks, 'refsname': refsname}
 
 """
@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
-
 
 
 Dir = Path(__file__).parent
@@ -34,7 +33,6 @@ for filename in os.listdir(project_js_new):
 json_en_all = {}
 
 for en, tab in json_en_a.items():
-
     extlinks = tab["extlinks"]
     refsname = tab["refsname"]
 

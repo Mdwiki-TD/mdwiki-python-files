@@ -104,9 +104,7 @@ def make_find_rep():
     new = {}
 
     for file, functions in tab.items():
-
         for func in functions:
-
             # (r"use function Actions\HtmlSide\create_side;",)
             line = f"use function {file}\\{func};"
 
@@ -126,7 +124,6 @@ def one_file(file):
     ta = []
 
     for line in lines:
-
         if line.startswith((" ", "\t", "//")) or not line.strip():
             continue
 
@@ -172,13 +169,10 @@ def start():
 
     from fix_use.add import add_use
 
-
     tab2 = {}
 
     for root, _dirs, files in os.walk(path, topdown=True):
-
         for file in files:
-
             if not file.endswith(".php"):
                 continue
 
@@ -205,5 +199,4 @@ def start():
 
 
 if __name__ == "__main__":
-
     start()

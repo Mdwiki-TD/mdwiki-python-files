@@ -10,8 +10,8 @@ import os
 import sys
 from pathlib import Path
 
-from md_core_helps.one_time.priorviews.bots import get_translator, helps
-from md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang
+from src.pybot.md_core_helps.one_time.priorviews.bots import get_translator, helps
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang
 
 logger = logging.getLogger(__name__)
 
@@ -49,14 +49,12 @@ def get_t(links, lang, data):
 
     m = 0
 
-
     if "onlynew" in sys.argv:
         links = [x for x in links if valid(x, data[lang])]
 
     lena = len(links)
 
     for title in links:
-
         title_lower = title.lower()
 
         m += 1
@@ -103,7 +101,6 @@ def start() -> None:
     tra_by_lang = json.load(open(file, "r", encoding="utf-8"))
 
     for lang in langkeys:
-
         links = links_by_lang[lang]
 
         logger.info(f"lang: {lang}")
@@ -113,8 +110,8 @@ def start() -> None:
 
         tra_by_lang = get_t(links, lang, tra_by_lang)
 
-
     logem(file, tra_by_lang)
+
 
 if __name__ == "__main__":
     start()

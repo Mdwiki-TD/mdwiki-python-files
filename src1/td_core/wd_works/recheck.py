@@ -11,10 +11,11 @@ import logging
 import sys
 
 from db import WikiReplicaDB
-from db.mdapi_sql.services import sql_for_mdwiki, sql_qids
-from md_core_helps.apis import wikidataapi
-from md_core_helps.bots import en_to_md
 from pymysql.converters import escape_string
+
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki, sql_qids
+from src.pybot.md_core_helps.apis import wikidataapi
+from src.pybot.md_core_helps.bots import en_to_md
 
 logger = logging.getLogger(__name__)
 
@@ -172,7 +173,6 @@ def work_with_2_qids(oldq, new_q) -> None:
 
 
 def start() -> None:
-
     """
     Main function that orchestrates the process of checking and merging QIDs between different Wikipedia language editions.
     It handles SQL operations, processes targets, checks QIDs, and performs merges where necessary.

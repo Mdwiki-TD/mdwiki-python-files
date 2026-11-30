@@ -6,17 +6,15 @@ python3 c9/pwb.py priorviews/find/find_views test
 
 import datetime
 import json
-
-
 import logging
 import os
 import sys
 from datetime import timedelta
 from pathlib import Path
 
-from md_core_helps.apis.mw_views import PageviewsClient
-from md_core_helps.one_time.priorviews.bots import helps
-from md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
+from src.pybot.md_core_helps.apis.mw_views import PageviewsClient
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +64,6 @@ def get_v(links, views_data, file_path):
     lena = len(links.keys())
 
     for mdtitle, langs in links.items():
-
         m += 1
 
         if mdtitle not in views_data:
@@ -80,7 +77,6 @@ def get_v(links, views_data, file_path):
         leno = len(langs.keys())
 
         for lang, title in langs.items():
-
             if lang != "en" and "en" in sys.argv:
                 continue
 
@@ -114,7 +110,6 @@ def start() -> None:
 
     # make text for each section
     for section, links in sects_links_langlinks.items():
-
         logger.info(f"section: {section}")
         logger.info(f"links: {len(links)}")
 
@@ -122,8 +117,8 @@ def start() -> None:
 
         get_v(links, views_data, file)
 
-
     log_views(file, views_data)
+
 
 if __name__ == "__main__":
     start()

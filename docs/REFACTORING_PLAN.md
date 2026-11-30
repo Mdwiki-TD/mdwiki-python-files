@@ -196,7 +196,7 @@ cursor.execute(insert_qua, values)
 
 -   [x] **Issue 2**: Multiple regex passes over same text
 
-    -   **File**: `I:\mdwiki\pybot\newupdater\new_updater\MedWorkNew.py`
+    -   **File**: `I:\mdwiki\pybot\newupdater\new_updater\med_work_new.py`
     -   **Lines**: 44-50
 
     ```python
@@ -808,7 +808,7 @@ with Manager() as manager:
 -   Connection pooling missing
 -   Exception handling too broad
 
-### `newupdater/new_updater/MedWorkNew.py`
+### `newupdater/new_updater/med_work_new.py`
 
 -   Multiple regex passes over same text (performance)
 -   Well-structured but could benefit from caching

@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 sys.argv.append("workibrahem")
-from mdwiki_api.wiki_page import MainPage  # noqa: E402
+from src.pybot.mdwiki_api.wiki_page import MainPage  # noqa: E402
 
 RE_SVG_LANG = re.compile(r"\{\{\s*SVGLanguages\s*\|\s*([^}|]+)", re.I)
 RE_TRANSLATE = re.compile(r"\*'''Translate''':\s*https://svgtranslate\.toolforge\.org/File:([^ \n]+)", re.I)

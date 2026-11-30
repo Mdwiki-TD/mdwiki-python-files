@@ -14,7 +14,7 @@ import logging
 from md_core.fix_cs1.fix_p import fix_it
 
 # import wikitextparser as wtp
-from mdwiki_api.mdwiki_page import CatDepth, md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth, md_MainPage
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,6 @@ def main() -> None:
     cat_members = CatDepth(cat, sitecode="www", family="mdwiki", depth=0, ns="all")
 
     for n, page in enumerate(cat_members):
-
         logger.info(f"n: {n}/{len(cat_members)} - Page: {page}")
         one_page(page)
 

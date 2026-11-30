@@ -6,8 +6,8 @@ on:
             - main
 
 concurrency:
-  group: toolforge-deploy
-  cancel-in-progress: false
+    group: toolforge-deploy
+    cancel-in-progress: false
 
 jobs:
     update:
@@ -48,26 +48,9 @@ jobs:
                       # Run sed on all .sh files in the uploaded directory to fix compatibility issues
                       find "$FULL_PATH" -type f -name "*.sh" -exec sed -i 's/\r$//' {} +
 
-                      # Execute Stage 1: Update pybot core repository
-                      chmod +x "$FULL_PATH/toolforge/deploy_pybot_repo.sh"
-                      bash "$FULL_PATH/toolforge/deploy_pybot_repo.sh" "$FULL_PATH"
+                      become mdwiki sh -c "cp -rf \"$FULL_PATH/toolforge/shs\" /data/project/mdwiki -v;chmod +x /data/project/mdwiki/shs/*.sh -v"
 
-            - name: Deploy Stage 2 (Deploy YAML jobs & Cleanup)
-              uses: appleboy/ssh-action@v1.2.4
-              with:
-                  host: ${{ secrets.HOST }}
-                  username: ${{ secrets.USERNAME }}
-                  port: 22
-                  request_pty: true
-                  script_stop: true
-                  key: ${{ secrets.KEY }}
-                  script: |
-                      # Define the full source path of the uploaded repository
-                      FULL_PATH="/home/${{ secrets.USERNAME }}/pybot_repo_tmp"
-
-                      # Execute Stage 2: Deploy YAML jobs for all tools
-                      chmod +x "$FULL_PATH/toolforge/deploy_tools.sh"
-                      bash "$FULL_PATH/toolforge/deploy_tools.sh" "$FULL_PATH/toolforge"
+                      become mdwiki sh -c "~/shs/update_pybot_new.sh"
 
                       # Clean up the temporary repository directory safely
                       rm -rf "$FULL_PATH"

@@ -25,7 +25,6 @@ def write(oldtext, text, filepath):
     do_save = False
 
     if ASK_all:
-
         logger.info("Save?")
         ask = input(f"save new text?...{filepath}:")
         if ask in ["", "a", "y"]:
@@ -45,7 +44,6 @@ def write(oldtext, text, filepath):
         do_save = True
 
     if do_save:
-
         with open(filepath, "w", encoding="utf-8") as f:
             f.write(text)
         logger.info("save done..")

@@ -10,10 +10,10 @@ import logging
 import os
 from pathlib import Path
 
-from db.mdapi_sql.services import sql_for_mdwiki
-from db.to_sql import new_to_sql
-from md_core_helps.bots.check_title import valid_title
-from mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.to_sql import new_to_sql
+from src.pybot.md_core_helps.bots.check_title import valid_title
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 
@@ -84,7 +84,6 @@ def get_all_revids() -> None:
     cats = sql_for_mdwiki.get_db_categories()
 
     for cat, depth in cats.items():
-
         ca = cat_depth(cat, depth=depth)
 
         revids.update(ca)

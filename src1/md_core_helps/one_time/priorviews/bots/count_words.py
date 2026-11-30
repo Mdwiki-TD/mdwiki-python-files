@@ -17,11 +17,10 @@ logger = logging.getLogger(__name__)
 
 """
 
-from md_core_helps.one_time.priorviews.bots import count_words
+from src.pybot.md_core_helps.one_time.priorviews.bots import count_words
 tt = count_words.get_words(title, lang)
 
 """
-
 
 
 class InOldText:
@@ -50,7 +49,6 @@ class InOldText:
 
             if words > self.words:
                 self.words = words
-
 
         text = self.oldtext
 
@@ -156,10 +154,7 @@ def get_words(title, lang) -> int:
     return words
 
 
-
 if __name__ == "__main__":
-
     t = get_words("التهاب الفقار القسطي", "ar")
     logger.info(f"words: {t}")
     sys.exit()
-

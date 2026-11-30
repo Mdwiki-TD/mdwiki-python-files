@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.priorviews.lists import words
+from src.pybot.md_core_helps.one_time.priorviews.lists import words
 # words.words_by_lang
 # words.count_words_by_lang
 
@@ -14,7 +14,6 @@ import os
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
-
 
 
 Dir = Path(__file__).parent
@@ -33,7 +32,6 @@ count_words_by_lang = {}
 
 # Iterate through each markdown file and language in `words_by_lang`
 for lang, titles in words_by_lang.items():
-
     if lang not in count_words_by_lang:
         count_words_by_lang[lang] = 0
 
@@ -50,5 +48,3 @@ if __name__ == "__main__":
     for lang, titles in words_by_lang.items():
         for title, words in titles.items():
             print(lang, title, words)
-
-

@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.priorviews.bots import sections_text #make_text(section, links)
+from src.pybot.md_core_helps.one_time.priorviews.bots import sections_text #make_text(section, links)
 
 python3 c9/pwb.py priorviews/sections_text
 
@@ -10,11 +10,10 @@ import logging
 import sys
 from pathlib import Path
 
-from md_core_helps.one_time.priorviews.bots import helps  # views_url(title, lang, view)
-from md_core_helps.one_time.priorviews.lists import views
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps  # views_url(title, lang, view)
+from src.pybot.md_core_helps.one_time.priorviews.lists import views
 
 logger = logging.getLogger(__name__)
-
 
 
 Dir = Path(__file__).parent
@@ -183,7 +182,6 @@ def make_text(section, links):
     return faf
 
 
-
 if __name__ == "__main__":
     lngs = [
         "af",
@@ -308,4 +306,3 @@ if __name__ == "__main__":
     }
     u = make_text("Dentistry", lala)
     logger.info(u.replace("height:580px;", ""))
-

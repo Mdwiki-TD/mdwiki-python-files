@@ -5,11 +5,9 @@ import wikitextparser as wtp
 from .helps import echo_debug
 from .lists.bot_params import all_formola_params, all_params, params_placeholders, params_to_add
 
-
 lkj = r"<!--\s*(Monoclonal antibody data|External links|Names*|Clinical data|Legal data|Legal status|Pharmacokinetic data|Chemical and physical data|Definition and medical uses|Chemical data|Chemical and physical data|index_label\s*=\s*Free Base|\w+ \w+ data|\w+ \w+ \w+ data|\w+ data|\w+ status|Identifiers)\s*-->"
 
 lkj2 = r"(<!--\s*(?:Monoclonal antibody data|External links|Names*|Clinical data|Legal data|Legal status|Pharmacokinetic data|Chemical and physical data|Definition and medical uses|Chemical data|Chemical and physical data|index_label\s*=\s*Free Base|\w+ \w+ data|\w+ \w+ \w+ data|\w+ data|\w+ status)\s*-->)"
-
 
 
 class TextProcessor:
@@ -43,7 +41,6 @@ class TextProcessor:
         parsed = wtp.parse(text)
 
         for template in parsed.templates:
-
             if not template:
                 continue
 
@@ -59,7 +56,6 @@ class TextProcessor:
                 continue
 
             if name.lower() in ["drugbox", "infobox drug"]:
-
                 self.drugbox_title = name
 
                 txt = template.string
@@ -101,7 +97,6 @@ class TextProcessor:
     def add_section_title_to_sec_text(self, section_title, sec_text):
 
         if self.newdrugbox.strip().endswith(section_title):
-
             echo_debug("add_section_title_to_sec_text", f"self.newdrugbox.endswith({section_title}) \n")
 
             title_escape = re.escape(section_title)
@@ -111,7 +106,6 @@ class TextProcessor:
             self.newdrugbox = self.newdrugbox.strip()
 
         if self.newdrugbox.find(section_title) != -1:
-
             echo_debug("add_section_title_to_sec_text", f"self.newdrugbox.find({section_title}) != -1 \n")
 
             title_escape = re.escape(section_title)
@@ -159,7 +153,6 @@ class TextProcessor:
             sec_title = combo_titles.get(_type) or sec_title
 
             if _type in combo_titles:
-
                 params = all_params["combo"][_type]
 
                 for p in all_combo:
@@ -191,7 +184,6 @@ class TextProcessor:
         n = 0
 
         for x in all_formola_params:
-
             if x not in self.drugbox_params:
                 continue
 

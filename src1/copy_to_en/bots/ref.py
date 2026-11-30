@@ -91,7 +91,6 @@ def fix_ref(first, alltext):
 
     # Iterate over each ref tag
     for ref_name, tags in first_non.items():
-
         if first_name_refs.get(ref_name):
             continue
 

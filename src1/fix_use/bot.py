@@ -57,7 +57,6 @@ def get_adds_lines(text):
     adds = []
 
     for func, Add in find_rep.items():
-
         # if text has f"function {func}(" in it continue
 
         fo = f"function {func}("
@@ -98,7 +97,6 @@ def fix_used(filepath):
     ]
 
     for find in finds:
-
         start1 = text.rfind(f"\n{find}")
 
         if start1 != -1:
@@ -119,7 +117,6 @@ def start():
     pathss = []
 
     for root, _dirs, files in os.walk(path, topdown=True):
-
         scanroot = scan_root(root)
 
         if not scanroot:
@@ -127,7 +124,6 @@ def start():
             continue
 
         for f in files:
-
             filepath = os.path.join(root, f)
 
             scanit = scan_root(filepath)

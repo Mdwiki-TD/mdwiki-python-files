@@ -5,28 +5,23 @@ python3 c9/pwb.py priorviews/find/find_blame -lang:ar
 """
 
 import json
-
-
 import logging
 import os
 import sys
 from pathlib import Path
 
-from md_core_helps.one_time.prior.json_langs.lists import json_langs_by_langs
-from md_core_helps.one_time.priorviews.bots import gt_blame, helps
-from md_core_helps.one_time.priorviews.lists import creators
-from md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang
-from md_core_helps.one_time.priorviews.lists.translators import tra_by_lang
-from md_core_helps.one_time.wikiblame.bot import (  # first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
+from src.pybot.md_core_helps.one_time.prior.json_langs.lists import json_langs_by_langs
+from src.pybot.md_core_helps.one_time.priorviews.bots import gt_blame, helps
+from src.pybot.md_core_helps.one_time.priorviews.lists import creators
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang
+from src.pybot.md_core_helps.one_time.priorviews.lists.translators import tra_by_lang
+from src.pybot.md_core_helps.one_time.wikiblame.bot import (  # first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
     get_blame,
 )
 
 logger = logging.getLogger(__name__)
 
 # tab = json_langs_by_langs.get(lang, {}).get(title, {})# {'extlinks': extlinks, 'refsname': refsname}
-
-
-
 
 
 links_without_translator = {}
@@ -70,9 +65,7 @@ def gtblame_value(title, lang):
         if ne:
             return ne
     else:
-
         for ref in refname:
-
             logger.info(f"search for: ref: ({ref}), page: [[{lang}:{title}]]")
 
             tab["needle"] = ref
@@ -104,7 +97,6 @@ def get_b(links, lang) -> None:
             return True
         return False
 
-
     if "new" in sys.argv:
         # links = [ x for x in links if not x in new_data[lang] or v[lang][x] == '']
         links = [x for x in links if valid(x, new_data[lang], empty="")]
@@ -116,7 +108,6 @@ def get_b(links, lang) -> None:
     lena = len(links)
 
     for title in links:
-
         title_lower = title.lower()
 
         m += 1
@@ -160,7 +151,6 @@ def get_b(links, lang) -> None:
 
         new_data[lang][title_lower] = _value
 
-
     # logem()
 
 
@@ -176,7 +166,6 @@ def start() -> None:
     n = 0
 
     for la in langkeys:
-
         links = links_without_translator[la]
 
         logger.info("=============================" * 2)
@@ -187,9 +176,6 @@ def start() -> None:
         get_b(links, la)
 
     logem()
-
-
-
 
 
 if __name__ == "__main__":

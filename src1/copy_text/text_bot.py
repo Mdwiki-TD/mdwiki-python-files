@@ -6,8 +6,9 @@ import re
 
 from copy_to_en.bots import text_changes  # text = text_changes.work(text)
 from copy_to_en.bots.ref import fix_ref  # text = fix_ref(first, alltext)
-from db.mdapi_sql import sql_for_mdwiki
-from md_core_helps.apis import mdwiki_api_call
+
+from src.pybot.db.mdapi_sql import sql_for_mdwiki
+from src.pybot.md_core_helps.apis import mdwiki_api_call
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +31,6 @@ def get_cats(alltext):
     cats = []
 
     for category in mdwiki_cats:
-
         mat = re.search(rf"\[\[Category:{category}(\]\]|\|)", alltext, re.IGNORECASE)
 
         if mat:
@@ -75,7 +75,7 @@ def get_un_wb_tag(alltext, x):
 def get_text(x):
     """Retrieve and process text from a specified page.
     This function fetches the text content of a page using the
-    `mdwiki_api.GetPageText` method. It processes the retrieved text to
+    `mdwiki_api.getpagetext` method. It processes the retrieved text to
     extract and format specific information, including handling unlinked
     Wikibase IDs and adjusting the infobox formatting. The function also
     ensures that references are properly formatted and included in the

@@ -14,8 +14,8 @@ from typing import Any
 
 import tqdm
 
-from db.mdapi_sql.services import sql_for_mdwiki
-from md_core_helps.apis.mw_views import PageviewsClient
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.md_core_helps.apis.mw_views import PageviewsClient
 
 logger = logging.getLogger(__name__)
 

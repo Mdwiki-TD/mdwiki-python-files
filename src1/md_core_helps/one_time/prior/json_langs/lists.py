@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.prior.json_langs.lists import json_langs_by_langs
+from src.pybot.md_core_helps.one_time.prior.json_langs.lists import json_langs_by_langs
 # tab = json_langs_by_langs.get(lang, {}).get(title, {})# {'extlinks': extlinks, 'refsname': refsname}
 
 """
@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
-
 
 
 Dir = Path(__file__).parent
@@ -43,4 +42,3 @@ for en, tab in json_langs_all.items():
         refsname = ta["refsname"]
 
         json_langs_by_langs[lang][title] = {"extlinks": extlinks, "refsname": refsname, "en": en}
-

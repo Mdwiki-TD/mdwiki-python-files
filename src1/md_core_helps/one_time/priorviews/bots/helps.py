@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps
 # v_comm = helps.isv(comment)
 # _views = helps.views_url(title, lang, view)
 # helps.is_ip(user)
@@ -11,8 +11,6 @@ from md_core_helps.one_time.priorviews.bots import helps
 
 import datetime
 import json
-
-
 import logging
 import re
 import sys
@@ -103,6 +101,3 @@ def dump_data(file, data) -> None:
         sys.exit()
     except Exception as e:
         logger.error(f"dump Error: {e}")
-
-
-

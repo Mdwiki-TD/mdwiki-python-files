@@ -21,8 +21,8 @@ if Dir := Path(__file__).parent.parent:
 import mdapi
 from new_updater import work_on_text
 
-from md_core_helps.apis import mdwiki_api_call
-from mdwiki_api.mdwiki_page import NewApi
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.mdwiki_api.mdwiki_page import NewApi
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ api_new = NewApi("www", family="mdwiki")
 def get_new_text(title):
 
     # if not text:
-    text = mdapi.GetPageText(title)
+    text = mdapi.getpagetext(title)
 
     newtext = text
 
@@ -69,7 +69,6 @@ def work_on_title(title, returntext=False):
 def main1():
 
     if sys.argv and sys.argv[1]:
-
         title = sys.argv[1]
 
         work_on_title(title)
@@ -131,7 +130,6 @@ def main():
             pages.extend(iter(ccc))
 
     if starts != "":
-
         if starts == "all":
             starts = ""
 
@@ -140,7 +138,6 @@ def main():
         for n, page in enumerate(listen):
             logger.info(f"n:{n}, title:{page}")
             work_on_title(page)
-
 
     lista = []
 
@@ -154,7 +151,6 @@ def main():
     for n, page in enumerate(lista):
         logger.info(f"n:{n}, title:{page}")
         work_on_title(page)
-
 
 
 if __name__ == "__main__":

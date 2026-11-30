@@ -1,11 +1,8 @@
-"""
-
-"""
+""" """
 
 import logging
 
 import wikitextparser as wtp
-
 from md_core.fix_cs1.bots.find_journal import get_journal_value, get_param
 from md_core.fix_cs1.bots.temps_list import in_params_ar, in_params_en
 
@@ -36,7 +33,6 @@ def get_temps(parsed, valid_list):
     Template_list = []
 
     for tempa in parsed.templates:
-
         temp_str = tempa.string
 
         if not temp_str or temp_str.strip() == "":

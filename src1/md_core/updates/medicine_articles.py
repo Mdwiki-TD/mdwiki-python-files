@@ -8,7 +8,8 @@ import datetime
 from typing import Any
 
 from db import WikiReplicaDB
-from mdwiki_api.mdwiki_page import md_MainPage
+
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 
 def sql_result() -> dict[str, Any]:

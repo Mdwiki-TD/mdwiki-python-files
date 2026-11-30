@@ -35,7 +35,6 @@ def get_adds_lines(text):
     ns_line = ""
 
     for ns, functions in tab.items():
-
         nsline = f"namespace {ns};"
 
         if text.find(nsline) == -1:
@@ -44,7 +43,6 @@ def get_adds_lines(text):
         ns_line = nsline
 
         for func in functions:
-
             # r"use function Actions\HtmlSide\create_side;",
 
             Add = f"use function {ns}\\{func};"
@@ -104,7 +102,6 @@ def start():
     pathss = []
 
     for root, _dirs, files in os.walk(path, topdown=True):
-
         scanroot = scan_root(root)
 
         if not scanroot:
@@ -112,7 +109,6 @@ def start():
             continue
 
         for f in files:
-
             filepath = os.path.join(root, f)
 
             scanit = scan_root(filepath)

@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from td_core.after_translate.bots.add_to_pages_users_db import add_to_mdwiki_sql_users
+from src.pybot.td_core.after_translate.bots.add_to_pages_users_db import add_to_mdwiki_sql_users
 
 
 """
@@ -14,13 +14,14 @@ import logging
 import sys
 import time
 
-from db.mdapi_sql.services import sql_for_mdwiki
 from pymysql.converters import escape_string
+
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 
 cat_for_pages = {}
-# from td_core.after_translate.bots.fixcat import cat_for_pages
+# from src.pybot.td_core.after_translate.bots.fixcat import cat_for_pages
 
 
 pages_users = sql_for_mdwiki.get_all_pages_all_keys(table="pages_users")

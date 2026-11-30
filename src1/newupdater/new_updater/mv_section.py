@@ -5,7 +5,7 @@ import wikitextparser
 from .helps import echo_debug
 
 
-class move_External_links_section:
+class MoveExternalLinksSection:
     def __init__(self, text):
         self.text = text
 
@@ -24,7 +24,7 @@ class move_External_links_section:
 
     def run(self):
 
-        echo_debug("move_External_links_section: run")
+        echo_debug("MoveExternalLinksSection: run")
 
         self.get_sects()
 
@@ -73,7 +73,6 @@ class move_External_links_section:
         last = ""
 
         for _n, s in enumerate(self.sections, start=-1):
-
             t = s.title
             c = s.contents
 
@@ -81,9 +80,7 @@ class move_External_links_section:
                 self.ext_sec = str(s)
                 self.new_ext_sec = str(s)
 
-
             last = s
-
 
         if not self.ext_sec:
             return
@@ -101,8 +98,6 @@ class move_External_links_section:
             mata = re.search(r"^{{reflist(?:[^{]|{[^{]|{{[^{}]+}}|)+}}", l_c, flags=re.IGNORECASE)
 
             if mata:
-
-
                 index = len(l_c[: mata.end()])
 
                 l_c2 = l_c[index:]

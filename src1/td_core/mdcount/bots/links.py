@@ -2,10 +2,10 @@ import logging
 import re
 import sys
 
-from db.mdapi_sql.services import sql_for_mdwiki
-from md_core_helps.apis import mdwiki_api_call
-from md_core_helps.bots.check_title import valid_title
-from mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.md_core_helps.bots.check_title import valid_title
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 
@@ -64,20 +64,20 @@ def get_valid_links(words_tab) -> list[str]:
                 itemu = itemu[0].upper() + itemu[1:]
                 vav.append(itemu)
 
-        logger.info("Get vaild_links fromlist : WikiProjectMed:List (oldway)")
+        logger.info("Get valid_links fromlist : WikiProjectMed:List (oldway)")
 
     elif "listnew" in sys.argv:
-        logger.info("Get vaild_links listnew")
+        logger.info("Get valid_links listnew")
         ttt = """Lymphogranuloma venereum"""
         vav = [x.strip() for x in ttt.split("\n") if x.strip() != ""]
 
     elif "fromlist" in sys.argv:
         result = mdwiki_api_call.get_page_links("WikiProjectMed:List")
         vav = result.get("links", {}).keys()
-        logger.info("Get vaild_links fromlist : WikiProjectMed:List")
+        logger.info("Get valid_links fromlist : WikiProjectMed:List")
 
     else:
-        logger.info("Get vaild_links from cat : RTT")
+        logger.info("Get valid_links from cat : RTT")
 
     vav_list = list(vav)
 
@@ -85,7 +85,7 @@ def get_valid_links(words_tab) -> list[str]:
         if x.startswith("Category:"):
             vav_list.remove(x)
 
-    logger.info(f"len of vaild_links: {len(vav_list)}")
+    logger.info(f"len of valid_links: {len(vav_list)}")
 
     return vav_list
 

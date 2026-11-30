@@ -9,7 +9,7 @@ from pathlib import Path
 
 import tqdm
 
-from mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ def write_text(text_file, line, w_or_a="w"):
         logger.info(f"write_text error:{e}")
 
 
-def work(title, Find, Replace, nn, log_file):
+def work(title, find_str, replace_str, nn, log_file):
 
     page = MainPage(title, "www", family="mdwiki")
 
@@ -55,9 +55,9 @@ def work(title, Find, Replace, nn, log_file):
     new_text = text
 
     if "testtest" in sys.argv:
-        new_text = new_text.replace(Find, Replace, 1)
+        new_text = new_text.replace(find_str, replace_str, 1)
     else:
-        new_text = new_text.replace(Find, Replace)
+        new_text = new_text.replace(find_str, replace_str)
 
     if new_text == text:
         line = '"%s":"no changes",\n' % title.replace('"', '\\"')
@@ -74,11 +74,9 @@ def work(title, Find, Replace, nn, log_file):
     line = '"%s":%d,\n' % (title.replace('"', '\\"'), 0)
 
     if save_page:
-
         newrevid = page.get_newrevid()
 
         if newrevid not in [revid, ""]:
-
             line = '"%s":%d,\n' % (title.replace('"', '\\"'), newrevid)
 
         write_text(log_file, line, w_or_a="a")
@@ -141,7 +139,6 @@ def do_one_job(nn):
     numbers_done = 0
 
     for n, page in tqdm.tqdm(enumerate(titles, start=1)):
-
         if n % 10 == 0:
             stop = check_for_stop(nn, text_file)
             if stop:

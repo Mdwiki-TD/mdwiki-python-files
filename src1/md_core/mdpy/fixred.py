@@ -12,9 +12,9 @@ import logging
 import re
 import sys
 
-from md_core_helps.apis import mdwiki_api_call
-from md_core_helps.bots import py_tools
-from mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.md_core_helps.bots import py_tools
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +67,6 @@ def find_redirects(links) -> None:
             "rdlimit": "max",
         }
         if jsone := mdwiki_api_call.post_s(params):
-
             query = jsone.get("query", {})
 
             # "normalized": [{"from": "tetracyclines","to": "Tetracyclines"}]
@@ -112,7 +111,6 @@ def replace_links2(text: str, oldlink, newlink):
         or text.find(f"[[{oldlink2}]]") != -1
         or text.find(f"[[{oldlink2}|") != -1
     ):
-
         logger.info(f"text.replace( '[[{oldlink}]]' , '[[{newlink}|{oldlink}]]' )")
 
         text = text.replace(f"[[{oldlink}]]", f"[[{newlink}|{oldlink}]]")
@@ -155,7 +153,6 @@ def treat_page(title) -> None:
     nonredirects = load_nonredirects()
 
     for tt in links["links"]:
-
         page = links["links"][tt]
         tit = page["title"]
         tit2 = normalized.get(page["title"], page["title"])

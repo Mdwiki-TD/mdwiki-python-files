@@ -8,12 +8,10 @@ from md_core.add_rtt.r_column_bots.pup_table import add_to_tables
 
 import logging
 
-
 # import re
 import tqdm
 import wikitextparser as wtp
-
-from md_core.add_rtt.r_column_bots.add_r_column import add_header_R, header_has_R
+from md_core.add_rtt.r_column_bots.add_r_column import add_header_r, header_has_r
 
 logger = logging.getLogger(__name__)
 
@@ -35,12 +33,12 @@ def one_cell(cell_values):
     return text
 
 
-def work_one_table_O(table_text, redirects, pages):
+def work_one_table_o(table_text, redirects, pages):
 
     parsed = wtp.parse(table_text)
     table = parsed.tables[0]
 
-    if not header_has_R(table_text, table):
+    if not header_has_r(table_text, table):
         logger.info("no R in table header!")
         return table_text
 
@@ -57,7 +55,6 @@ def work_one_table_O(table_text, redirects, pages):
     text_x = '{| class="wikitable sortable"\n'
 
     for n, x in enumerate(tqdm.tqdm(table.cells())):
-
         cell_values = [x.string for x in x]
 
         if x[1].is_header or len(x) < 3:
@@ -116,7 +113,7 @@ def work_one_table(table_text, redirects, pages):
     parsed = wtp.parse(table_text)
     table = parsed.tables[0]
 
-    if not header_has_R(table_text, table):
+    if not header_has_r(table_text, table):
         logger.info("no R in table header!")
         return table_text
 
@@ -131,7 +128,6 @@ def work_one_table(table_text, redirects, pages):
     data = table.data()
 
     for n, x in enumerate(tqdm.tqdm(table.cells())):
-
         if x[1].is_header or len(x) < 3:
             continue
 
@@ -184,8 +180,8 @@ def add_rtt_to_tables(text, redirects=None, pages=None, table=False):
         redirects = {}
     new_text = text
 
-    if not header_has_R(text, table):
-        new_text = add_header_R(text, table)
+    if not header_has_r(text, table):
+        new_text = add_header_r(text, table)
 
         if new_text == text:
             logger.info("Can't add R column to table!")
