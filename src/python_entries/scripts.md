@@ -10,14 +10,6 @@ Resolves redirects in the local QID databases (`qids` and `qids_others`). It che
 $HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/db_maintenance/resolve_db_redirects.py
 ```
 
-### check_translated_targets.py
-
-Validates translated article targets across all Wikipedia language editions. For each `target` in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to [`User:Mr. Ibrahem/tofix`](https://mdwiki.org/wiki/User:Mr._Ibrahem/tofix) on MDWiki.
-
-```bash
-$HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/db_maintenance/check_translated_targets.py
-```
-
 ### purge_stale_entries.py
 
 Cleans up stale database entries older than 7 days. It deletes rows from the `pages` table (where no target has been set) and the `in_process` table (where processing started more than a week ago), keeping the working tables free of orphaned or abandoned records.
@@ -34,6 +26,14 @@ Reviews articles published in user subpages and checks whether they have been mo
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/translations/link_published_user_pages.py
+```
+
+### check_translated_targets.py
+
+Validates translated article targets across all Wikipedia language editions. For each `target` in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to [`User:Mr. Ibrahem/tofix`](https://mdwiki.org/wiki/User:Mr._Ibrahem/tofix) on MDWiki.
+
+```bash
+$HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/db_maintenance/check_translated_targets.py
 ```
 
 ## qids
@@ -62,7 +62,7 @@ Detects and resolves Wikidata QID redirects/merges in the local database. It que
 $HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/qids/resolve_merged_qids.py fix all
 ```
 
-## wikidata_sync
+## Wikidata sync
 
 ### sync_p11143.py
 
@@ -80,7 +80,7 @@ Adds the `{{#unlinkedwikibase:id=Q...}}` parser function tag to MDWiki pages tha
 $HOME/www/python/venv/bin/python3 c9/pwb.py python_entries/wikidata_sync/add_unlinked_tags.py
 ```
 
-## reports
+## mdwiki.org Reports
 
 ### missing_rtt_category.py
 
