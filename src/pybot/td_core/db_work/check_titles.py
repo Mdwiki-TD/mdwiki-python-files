@@ -1,5 +1,10 @@
 #!/usr/bin/python3
 """
+Validates translated article targets across all Wikipedia language editions.
+For each entry in the pages table, checks whether the target page still
+exists, has been deleted, or has become a redirect. Updates the database
+with new redirect targets and marks deleted pages, then posts a summary
+report to User:Mr. Ibrahem/tofix on MDWiki.
 
 التحقق من المقالات التحويلات أو المحذوفة في الويكيات
 

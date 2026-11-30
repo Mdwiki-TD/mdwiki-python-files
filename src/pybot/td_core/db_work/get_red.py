@@ -1,6 +1,11 @@
 #!/usr/bin/python3
 #   himo
 """
+Resolves redirects in the local QID databases (qids and qids_others).
+Checks whether page titles stored in the database have become redirects
+on MDWiki, then either updates the title to the redirect target or
+removes duplicate entries where both old and new titles already exist.
+
 اصلاح التحويلات في قواعد البيانات
 
 python3 c9/pwb.py td_core/db_work/get_red

@@ -1,5 +1,9 @@
 #!/usr/bin/python3
 """
+Retrieves the creation timestamp of every MDWiki page via the API and
+splits them into two groups: pages created before and after July 2020.
+Updates User:Mr. Ibrahem/pages on MDWiki with a sortable table listing
+newer pages and providing import-history links for each.
 
 إيجاد الصفحات القديمة
 تحديث صفحة User:Mr. Ibrahem/pages

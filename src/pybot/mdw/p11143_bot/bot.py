@@ -1,4 +1,9 @@
 """
+Synchronises the Wikidata property P11143 (MDWiki article ID) between
+the local QID databases and Wikidata. Detects new items that need the
+property added, fixes existing values, and identifies duplicate QIDs
+sharing the same P11143 value.
+
 Usage:
 
 python c9/pwb.py mdw/p11143_bot/bot -others

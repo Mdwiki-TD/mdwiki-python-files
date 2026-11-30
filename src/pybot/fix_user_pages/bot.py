@@ -1,5 +1,9 @@
 #!/usr/bin/python3
 """
+Reviews articles published in user subpages and checks whether they have
+been moved to the main (article) namespace on Wikipedia. When a page is
+found in mainspace, it links it to its Wikidata item (QID) and updates
+the translation tracking database with the new target and author info.
 
 مراجعة المقالات المنشورة في نطاق المستخدم
 والتحقق اذا تم نقلها الى النطاق الرئيسي يتم الآتي:

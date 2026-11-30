@@ -1,10 +1,12 @@
 #!/usr/bin/python3
 """
+Looks up Wikidata QIDs for articles in the local qids table that currently
+have no QID assigned. Queries the English Wikipedia API in batches of 100
+to resolve page titles to their Wikidata items, optionally creates new
+Wikidata items for pages without one, and stores the results back in the
+database.
+
 إيجاد معرف ويكيداتا للعناصر بدون معرف
-
-The script checks if the project directory exists and changes the path if it doesn't. This is a good practice for handling file paths.
-
-The script retrieves all Wikidata identifiers (QIDs) and filters them based on whether they are empty or not.
 
 Usage:
 python3 c9/pwb.py td_core/mdpages/find_qids

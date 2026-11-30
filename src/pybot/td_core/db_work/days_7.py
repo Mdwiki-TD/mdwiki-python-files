@@ -1,5 +1,10 @@
 #!/usr/bin/python3
 """
+Cleans up stale database entries older than 7 days. Deletes rows from
+the pages table (where no target has been set) and the in_process table
+(where processing started more than a week ago), keeping the working
+tables free of orphaned or abandoned records.
+
 python3 c9/pwb.py td_core/db_work/days_7
 
 USED IN mdwiki-jobs.yaml

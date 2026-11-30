@@ -3,12 +3,6 @@ src/
 │
 ├── pybot/
 │   │
-│   ├── api_services/
-│   │   ├── __init__.py
-│   │   ├── http_client.py
-│   │   ├── http_client_helper.py
-│   │   └── wikisite_client.py
-│   │
 │   ├── db/
 │   │   │
 │   │   ├── analytics/
@@ -30,30 +24,15 @@ src/
 │   │   │
 │   │   └── __init__.py
 │   │
+│   ├── fix_user_pages/
+│   │   ├── __init__.py
+│   │   ├── bot.py
+│   │   ├── del_records.py
+│   │   ├── fix_it_db.py
+│   │   ├── fix_it_db_new.py
+│   │   └── user_bot.py
+│   │
 │   ├── md_core/
-│   │   │
-│   │   ├── mdpy/
-│   │   │   │
-│   │   │   ├── fixref/
-│   │   │   │   ├── __init__.py
-│   │   │   │   ├── fixref_text_new.py
-│   │   │   │   ├── make_title_bot.py
-│   │   │   │   └── start.py
-│   │   │   │
-│   │   │   ├── others/
-│   │   │   │   ├── __init__.py
-│   │   │   │   ├── copy_qids.py
-│   │   │   │   ├── export.py
-│   │   │   │   ├── fixour.py
-│   │   │   │   └── our.py
-│   │   │   │
-│   │   │   └── __init__.py
-│   │   │
-│   │   ├── p11143_bot/
-│   │   │   ├── __init__.py
-│   │   │   ├── bot.py
-│   │   │   ├── filter_helps.py
-│   │   │   └── wd_helps.py
 │   │   │
 │   │   ├── stats/
 │   │   │   │
@@ -72,19 +51,11 @@ src/
 │   │   │   ├── editors.py
 │   │   │   ├── qids.json
 │   │   │   ├── qids.py
-│   │   │   ├── sitelinks.py
 │   │   │   └── start.sh
-│   │   │
-│   │   ├── unlinked_wb/
-│   │   │   ├── __init__.py
-│   │   │   ├── bot.py
-│   │   │   └── hlps.py
 │   │   │
 │   │   ├── updates/
 │   │   │   ├── __init__.py
 │   │   │   ├── c2023.py
-│   │   │   ├── date_after_20200701.txt
-│   │   │   ├── date_before_20200701.txt
 │   │   │   ├── io.py
 │   │   │   └── listo.py
 │   │   │
@@ -97,8 +68,6 @@ src/
 │   │   │   ├── sup/
 │   │   │   │   │
 │   │   │   │   ├── cookies/
-│   │   │   │   │   ├── wikidata_www_mr._ibrahem.txt
-│   │   │   │   │   └── wikidata_www_mr.ibrahembot.txt
 │   │   │   │   │
 │   │   │   │   ├── __init__.py
 │   │   │   │   ├── cookies_bot.py
@@ -126,6 +95,21 @@ src/
 │   │   │
 │   │   ├── __init__.py
 │   │   └── tw.7z
+│   │
+│   ├── mdw/
+│   │   │
+│   │   ├── p11143_bot/
+│   │   │   ├── __init__.py
+│   │   │   ├── bot.py
+│   │   │   ├── filter_helps.py
+│   │   │   └── wd_helps.py
+│   │   │
+│   │   ├── unlinked_wb/
+│   │   │   ├── __init__.py
+│   │   │   ├── bot.py
+│   │   │   └── hlps.py
+│   │   │
+│   │   └── __init__.py
 │   │
 │   ├── mdwiki_api/
 │   │   ├── __init__.py
@@ -186,33 +170,12 @@ src/
 │   │
 │   ├── td_core/
 │   │   │
-│   │   ├── after_translate/
-│   │   │   │
-│   │   │   ├── bots/
-│   │   │   │   ├── __init__.py
-│   │   │   │   ├── add_to_mdwiki.py
-│   │   │   │   ├── add_to_pages_users_db.py
-│   │   │   │   ├── fixcat.py
-│   │   │   │   ├── get_pages.py
-│   │   │   │   └── users_pages.py
-│   │   │   │
-│   │   │   ├── __init__.py
-│   │   │   └── start_work.py
-│   │   │
 │   │   ├── db_work/
 │   │   │   ├── __init__.py
 │   │   │   ├── check_titles.py
 │   │   │   ├── check_titles_helps.py
 │   │   │   ├── days_7.py
 │   │   │   └── get_red.py
-│   │   │
-│   │   ├── fix_user_pages/
-│   │   │   ├── __init__.py
-│   │   │   ├── bot.py
-│   │   │   ├── del_records.py
-│   │   │   ├── fix_it_db.py
-│   │   │   ├── fix_it_db_new.py
-│   │   │   └── user_bot.py
 │   │   │
 │   │   ├── mdcount/
 │   │   │   │
@@ -238,10 +201,6 @@ src/
 │   │   │   ├── fix_qids.py
 │   │   │   ├── make_list.py
 │   │   │   └── qids_help.py
-│   │   │
-│   │   ├── wd_works/
-│   │   │   ├── __init__.py
-│   │   │   └── recheck.py
 │   │   │
 │   │   ├── __init__.py
 │   │   └── td_dirs.py

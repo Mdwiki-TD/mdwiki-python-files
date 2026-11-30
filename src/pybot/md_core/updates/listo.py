@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 """
-
-Pages in WikiProjectMed:List missing Category:RTT
+Compares the articles listed on WikiProjectMed:List against Category:RTT
+to identify pages that are missing the RTT (Ready to Translate) category.
+Publishes the results — split into articles and redirects — to
+User:Mr. Ibrahem/List on MDWiki.
 
 تحديث صفحة User:Mr. Ibrahem/List
 
@@ -16,96 +18,118 @@ USED IN mdwiki-jobs.yaml
 
 import logging
 import re
-import sys
 
 from md_core_helps.apis import mdwiki_api_call
 from mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 
+SOURCE_PAGE = "WikiProjectMed:List"
+TARGET_PAGE = "User:Mr. Ibrahem/List"
+CATEGORY = "Category:RTT"
 
-# result_table = CatDepth(title, sitecode="www", family="mdwiki", depth=0, ns="all")
+WIKILINK_RE = re.compile(r"\[\[(.*?)\]\]")
+# Links with a namespace/interwiki/language prefix are not article links
+NON_ARTICLE_PREFIX_RE = re.compile(
+    r"\[\[(\:|)(\w{2}|\w{3}|w|en|image|file|category|template)\:",
+    flags=re.IGNORECASE,
+)
 
-limit_m = {1: 0}
 
-for arg in sys.argv:
-    arg, _, value = arg.partition(":")
+def extract_valid_links(page_text: str) -> list[str]:
+    """Extract namespace-0 article titles from wikilinks in the source page."""
+    valid_links: list[str] = []
+    for match in WIKILINK_RE.finditer(page_text):
+        if not NON_ARTICLE_PREFIX_RE.findall(match.group(0)):
+            target = match.group(1).split("|")[0].strip()
+            if target:
+                valid_links.append(target)
+    logger.info(f"len of valid_links: {len(valid_links)}")
+    return valid_links
 
-    if arg.lower() == "li" or arg.lower() == "-li" and value.isdigit():
-        limit_m[1] = int(value)
 
-redirects_pages = []
+def split_links(valid_links: list[str], redirect_pages: list[str]) -> tuple[list[str], list[str]]:
+    """Deduplicate links and separate redirect targets from regular articles."""
+    seen: list[str] = []
+    articles: list[str] = []
+    redirects: list[str] = []
 
-if "nored" not in sys.argv:
+    for link in valid_links:
+        normalized = link
+        if link != normalized:
+            logger.info(f"x1:{link},x2:{normalized}")
+        if normalized not in seen:
+            seen.append(normalized)
+            if normalized in redirect_pages or link in redirect_pages:
+                redirects.append(normalized)
+            else:
+                articles.append(normalized)
+
+    logger.info(f"len of re_links: {len(redirects)}")
+    logger.info(f"len of links: {len(articles)}")
+    return articles, redirects
+
+
+def get_category_pages(category: str = CATEGORY) -> list[str]:
+    """Fetch normalized page titles belonging to the given category."""
+    raw_pages = CatDepth(category, sitecode="www", family="mdwiki", depth=0, ns="0")
+    pages = [page.replace("_", " ") for page in raw_pages]
+    logger.info(f"len of catpages: {len(pages)}")
+    if "Biceps tendon rupture" in pages:
+        logger.info("Biceps tendon rupture in catpages")
+    return pages
+
+
+def build_report_text(missing_articles: list[str], missing_redirects: list[str]) -> str:
+    """Build the wikitext report for missing articles and redirects."""
+    article_lines = "\n".join([f"# [[{title}]]" for title in missing_articles])
+    redirect_lines = "\n".join([f"# [[{title}]]" for title in missing_redirects])
+
+    return (
+        "Pages in [[WikiProjectMed:List]] missing [[:Category:RTT]]:\n"
+        "--~~~~\n"
+        "__TOC__\n\n"
+        "== Articles ==\n"
+        f"{article_lines}\n\n"
+        "== Redirects ==\n\n"
+        f"{redirect_lines}"
+    )
+
+
+def save_report(text: str) -> None:
+    """Publish the report to the target page."""
+    mdwiki_api_call.page_put(
+        newtext=text,
+        summary="update",
+        title=TARGET_PAGE,
+        nocreate=0,
+    )
+
+
+def main() -> None:
+    """Compare WikiProjectMed:List against Category:RTT and publish the report."""
+    logger.info("loading redirects_pages")
+
     redirects_pages = mdwiki_api_call.get_all_pages(
         "!",
         namespace="0",
         apfilterredir="redirects",
-        limit_all=limit_m[1],
     )
 
-dones = []
-links = []
-re_links = []
+    page_text = mdwiki_api_call.get_page_text(SOURCE_PAGE)
+    valid_links = extract_valid_links(page_text)
+    links, redirects = split_links(valid_links, redirects_pages)
+    category_pages = get_category_pages(CATEGORY)
 
-ptext = mdwiki_api_call.get_page_text("WikiProjectMed:List")
-link_regex = re.compile(r"\[\[(.*?)\]\]")
+    missing_articles = [x for x in links if x not in category_pages]
+    missing_redirects = [x for x in redirects if x not in category_pages]
+    logger.info(f"len of listo: {len(missing_articles)}")
 
-vaild_links = []
+    report_text = build_report_text(missing_articles, missing_redirects)
+    logger.info(report_text)
 
-for m2 in link_regex.finditer(ptext):
-    sa = re.compile(r"\[\[(\:|)(\w{2}|\w{3}|w|en|image|file|category|template)\:", flags=re.IGNORECASE)
-    sal = sa.findall(m2.group(0))
-    if not sal:
-        itemu = m2.group(1).split("|")[0].strip()
-        vaild_links.append(itemu)
+    save_report(report_text)
 
-logger.info(f"len of vaild_links: {len(vaild_links)}")
 
-for x in vaild_links:
-    x1 = x
-    x2 = x  # .replace(x[0], x[0].upper() , 1)
-    if x1 != x2:
-        logger.info(f"x1:{x1},x2:{x2}")
-    if x2 not in dones:
-        dones.append(x2)
-        if x2 in redirects_pages or x1 in redirects_pages:
-            re_links.append(x2)
-        else:
-            links.append(x2)
-
-logger.info(f"len of re_links: {len(re_links)}")
-logger.info(f"len of links: {len(links)}")
-# logger.info(str(links))
-
-catpages = CatDepth("Category:RTT", sitecode="www", family="mdwiki", depth=0, ns="0")
-catpages = [x.replace("_", " ") for x in catpages]
-
-logger.info(f"len of catpages: {len(catpages)}")
-if "Biceps tendon rupture" in catpages:
-    logger.info("Biceps tendon rupture in catpages")
-# logger.info(str(catpages))
-
-listo = [x for x in links if x not in catpages]
-
-re_listo = [d for d in re_links if d not in catpages]
-num = 0
-
-logger.info(f"len of listo: {len(listo)}")
-
-lines = "\n".join([f"# [[{x}]]" for x in listo])
-text = """Pages in [[WikiProjectMed:List]] missing [[:Category:RTT]]:
---~~~~
-__TOC__
-
-== Articles ==
-"""
-text += lines
-
-text += "\n\n== Redirects ==\n\n"
-
-text += "\n".join([f"# [[{dx}]]" for dx in re_listo])
-
-logger.info(text)
-
-mdwiki_api_call.page_put(newtext=text, summary="update", title="User:Mr. Ibrahem/List", nocreate=0)
+if __name__ == "__main__":
+    main()

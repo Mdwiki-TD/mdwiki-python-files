@@ -1,6 +1,12 @@
 ```
 src1/
 │
+├── api_services/
+│   ├── __init__.py
+│   ├── http_client.py
+│   ├── http_client_helper.py
+│   └── wikisite_client.py
+│
 ├── copy_text/
 │   ├── __init__.py
 │   ├── bot.py
@@ -74,7 +80,6 @@ src1/
 │   │   ├── __init__.py
 │   │   ├── add_r_col_to_file.py
 │   │   ├── bot.py
-│   │   ├── page_text.txt
 │   │   ├── pup.py
 │   │   └── remove.py
 │   │
@@ -85,13 +90,29 @@ src1/
 │   │   └── svg_languages.json
 │   │
 │   ├── mdpy/
+│   │   │
+│   │   ├── fixref/
+│   │   │   ├── __init__.py
+│   │   │   ├── fixref_text_new.py
+│   │   │   ├── make_title_bot.py
+│   │   │   └── start.py
+│   │   │
+│   │   ├── others/
+│   │   │   ├── __init__.py
+│   │   │   ├── copy_qids.py
+│   │   │   ├── export.py
+│   │   │   ├── fixour.py
+│   │   │   └── our.py
+│   │   │
 │   │   ├── fix_duplicate.py
 │   │   ├── fixred.py
 │   │   ├── imp.py
-│   │   ├── mdjobs.sh
 │   │   ├── orred.py
 │   │   ├── red.py
 │   │   └── replace1.py
+│   │
+│   ├── stats/
+│   │   └── sitelinks.py
 │   │
 │   └── updates/
 │       └── medicine_articles.py
@@ -131,17 +152,6 @@ src1/
 │       │   │   └── all.json
 │       │   │
 │       │   ├── downloads/
-│       │   │   ├── 1-1.txt
-│       │   │   ├── 1-2.txt
-│       │   │   ├── 2-1.txt
-│       │   │   ├── 2-2.txt
-│       │   │   ├── 3-1.txt
-│       │   │   ├── 3-2.txt
-│       │   │   ├── 4-1.txt
-│       │   │   ├── 4-2.txt
-│       │   │   ├── 5-1.txt
-│       │   │   ├── 5-2.txt
-│       │   │   └── 6.txt
 │       │   │
 │       │   ├── downloads_js/
 │       │   │   ├── 1-1.txt.json
@@ -219,23 +229,11 @@ src1/
 │       │   │   └── lists.py
 │       │   │
 │       │   ├── log/
-│       │   │   ├── Anatomy and others.txt
-│       │   │   ├── Brain, mind, endo, and senses.txt
-│       │   │   ├── Dentistry.txt
-│       │   │   ├── Emergency medicine.txt
-│       │   │   ├── en.txt
-│       │   │   ├── Engineering.txt
-│       │   │   ├── Essential meds.txt
-│       │   │   ├── NTD and other ID.txt
-│       │   │   ├── OBGYN-Peds.txt
-│       │   │   ├── Other drugs - procedures.txt
-│       │   │   └── Tumors.txt
 │       │   │
 │       │   ├── __init__.py
 │       │   ├── add_old.py
 │       │   ├── all_pages_states.json
 │       │   ├── get_them.py
-│       │   ├── log_test.txt
 │       │   ├── p4.py
 │       │   ├── read5.py
 │       │   └── text_bot.py
@@ -351,6 +349,19 @@ src1/
 │
 ├── td_core/
 │   │
+│   ├── after_translate/
+│   │   │
+│   │   ├── bots/
+│   │   │   ├── __init__.py
+│   │   │   ├── add_to_mdwiki.py
+│   │   │   ├── add_to_pages_users_db.py
+│   │   │   ├── fixcat.py
+│   │   │   ├── get_pages.py
+│   │   │   └── users_pages.py
+│   │   │
+│   │   ├── __init__.py
+│   │   └── start_work.py
+│   │
 │   ├── copy_data/
 │   │   │
 │   │   ├── by_qid/
@@ -365,15 +376,18 @@ src1/
 │   │   ├── copy_refs_2.py
 │   │   ├── copy_word_2.py
 │   │   ├── copy_word_table.py
-│   │   ├── enwiki_pageviews.txt
 │   │   └── sitelinks.py
 │   │
-│   └── mdcount/
-│       │
-│       ├── bots/
-│       │   └── links.py
-│       │
-│       └── lead.py
+│   ├── mdcount/
+│   │   │
+│   │   ├── bots/
+│   │   │   └── links.py
+│   │   │
+│   │   └── lead.py
+│   │
+│   └── wd_works/
+│       ├── __init__.py
+│       └── recheck.py
 │
 ├── titles_data/
 │   ├── countrefs_and_words.py
@@ -387,8 +401,6 @@ src1/
 │   │   ├── __init__.py
 │   │   ├── duplicate.py
 │   │   ├── es_months.py
-│   │   ├── es_mv.txt
-│   │   ├── es_mv_fixed.txt
 │   │   ├── es_refs.py
 │   │   ├── es_section.py
 │   │   ├── fix_pt_months.py

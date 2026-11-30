@@ -1,4 +1,10 @@
 """
+Detects and resolves Wikidata QID redirects/merges in the local database.
+Queries Wikidata for redirect chains among stored QIDs, updates the
+database to replace old QIDs with their current targets, fixes the
+{{#unlinkedwikibase}} tags on affected MDWiki pages, and adds any missing
+pages from MDWiki into the QID tracking tables.
+
 python3 c9/pwb.py td_core/td_other_qids/fix_qids all
 python3 c9/pwb.py td_core/td_other_qids/fix_qids -others
 python3 c9/pwb.py td_core/td_other_qids/fix_qids td

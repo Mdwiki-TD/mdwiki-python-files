@@ -1,5 +1,11 @@
 #!/usr/bin/python3
 """
+Rebuilds and updates the local QID tracking lists (qids and qids_others
+tables). Compares the full set of MDWiki pages against what is already
+stored, looks up QIDs from Wikidata for any missing entries, adds new
+title-QID pairs to the database, and tags newly discovered pages with
+the unlinked wikibase tag on MDWiki.
+
 Usage:
 # python3 c9/pwb.py td_core/td_other_qids/make_list -td add
 # python3 c9/pwb.py td_core/td_other_qids/make_list -others add

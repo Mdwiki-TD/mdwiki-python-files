@@ -1,8 +1,9 @@
 #!/usr/bin/python3
 """
-This script performs various operations related to MediaWiki pages and Wikibase QIDs.
-It includes functions for filtering and processing page titles, checking page existence,
-retrieving and modifying page content, and adding tags based on QIDs.
+Adds the {{#unlinkedwikibase:id=Q...}} parser function tag to MDWiki pages
+that have a Wikidata QID in the database but are missing the tag in their
+wikitext. This links unconnected MDWiki pages to their corresponding
+Wikidata items so they appear as interlanguage links.
 
 Usage:
     python3 c9/pwb.py mdw/unlinked_wb/bot
