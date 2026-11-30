@@ -1,7 +1,7 @@
 """
 
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
 
 python3 c9/pwb.py priorviews/lists/links_by_section
 
@@ -16,7 +16,7 @@ import os
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots.sections_links import get_section_links
+from src.pybot.md_core_helps.one_time.priorviews.bots.sections_links import get_section_links
 
 logger = logging.getLogger(__name__)
 

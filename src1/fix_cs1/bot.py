@@ -14,7 +14,7 @@ import logging
 from md_core.fix_cs1.fix_p import fix_it
 
 # import wikitextparser as wtp
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth, md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth, md_MainPage
 
 logger = logging.getLogger(__name__)
 

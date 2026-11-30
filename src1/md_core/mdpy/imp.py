@@ -10,8 +10,8 @@ python3 c9/pwb.py md_core/mdpy/imp -page:Infertility
 import logging
 import sys
 
-from src.pybot.pybot_helpers.md_core_helps.bots import py_tools
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.md_core_helps.bots import py_tools
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 

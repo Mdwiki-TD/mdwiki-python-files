@@ -11,10 +11,10 @@ import sys
 
 import requests
 
-from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
-from src.pybot.pybot_helpers.md_core_helps.bots import py_tools
-from src.pybot.pybot_helpers.md_core_helps.bots.check_title import valid_title
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.md_core_helps.bots import py_tools
+from src.pybot.md_core_helps.bots.check_title import valid_title
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 

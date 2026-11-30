@@ -7,8 +7,8 @@ python3 c9/pwb.py priorviews/langs -lang:ar ask
 
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import helps
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 
 Dir = Path(__file__).parent

@@ -8,11 +8,11 @@ import logging
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews import by_lang
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import sections_text
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists import views
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.md_core_helps.one_time.priorviews import by_lang
+from src.pybot.md_core_helps.one_time.priorviews.bots import sections_text
+from src.pybot.md_core_helps.one_time.priorviews.lists import views
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

@@ -16,10 +16,10 @@ from collections import defaultdict
 from typing import Any
 
 import tqdm
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki, sql_qids
-from src.pybot.pybot_helpers.db.to_sql_new import new_to_sql
-from src.pybot.pybot_helpers.md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
-from src.pybot.pybot_helpers.td_core.td_dirs import paths
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki, sql_qids
+from src.pybot.db.to_sql_new import new_to_sql
+from src.pybot.md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
+from src.pybot.td_core.td_dirs import paths
 
 logger = logging.getLogger(__name__)
 

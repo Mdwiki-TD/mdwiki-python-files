@@ -24,13 +24,6 @@ src/
 │   │   │
 │   │   └── __init__.py
 │   │
-│   ├── db_maintenance/
-│   │   ├── __init__.py
-│   │   ├── check_titles_helps.py
-│   │   ├── check_translated_targets.py
-│   │   ├── purge_stale_entries.py
-│   │   └── resolve_db_redirects.py
-│   │
 │   ├── fix_user_pages/
 │   │   ├── __init__.py
 │   │   ├── del_records.py
@@ -100,17 +93,6 @@ src/
 │   │   ├── __init__.py
 │   │   └── tw.7z
 │   │
-│   ├── mdw/
-│   │   │
-│   │   ├── p11143_bot/
-│   │   │   ├── __init__.py
-│   │   │   ├── filter_helps.py
-│   │   │   └── wd_helps.py
-│   │   │
-│   │   ├── unlinked_wikibase/
-│   │   │
-│   │   └── __init__.py
-│   │
 │   ├── mdwiki_api/
 │   │   ├── __init__.py
 │   │   ├── mdwiki_page.py
@@ -168,16 +150,10 @@ src/
 │   │   ├── config.py
 │   │   └── page.py
 │   │
-│   ├── qids/
+│   ├── p11143_bot/
 │   │   ├── __init__.py
-│   │   ├── build_qid_tables.py
-│   │   ├── find_missing_qids.py
-│   │   └── resolve_merged_qids.py
-│   │
-│   ├── reports/
-│   │   ├── __init__.py
-│   │   ├── missing_rtt_category.py
-│   │   └── new_pages_import_history.py
+│   │   ├── filter_helps.py
+│   │   └── wd_helps.py
 │   │
 │   ├── td_core/
 │   │   │
@@ -206,21 +182,73 @@ src/
 │   │   ├── __init__.py
 │   │   └── td_dirs.py
 │   │
+│   ├── workers/
+│   │   │
+│   │   ├── db_maintenance/
+│   │   │   ├── __init__.py
+│   │   │   ├── check_translated_targets.py
+│   │   │   ├── purge_stale_entries.py
+│   │   │   └── resolve_db_redirects.py
+│   │   │
+│   │   ├── qids/
+│   │   │   ├── __init__.py
+│   │   │   ├── build_qid_tables.py
+│   │   │   ├── find_missing_qids.py
+│   │   │   └── resolve_merged_qids.py
+│   │   │
+│   │   ├── reports/
+│   │   │   ├── __init__.py
+│   │   │   ├── missing_rtt_category.py
+│   │   │   └── new_pages_import_history.py
+│   │   │
+│   │   ├── translations/
+│   │   │   ├── __init__.py
+│   │   │   └── link_published_user_pages.py
+│   │   │
+│   │   ├── wikidata_sync/
+│   │   │   │
+│   │   │   ├── p11143/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── sync_p11143.py
+│   │   │   │
+│   │   │   ├── unlinked_wikibase/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── add_unlinked_tags.py
+│   │   │   │
+│   │   │   └── __init__.py
+│   │   │
+│   │   └── README.md
+│   │
+│   ├── __init__.py
+│   └── check_titles_helps.py
+│
+├── python_entries/
+│   │
+│   ├── db_maintenance/
+│   │   ├── __init__.py
+│   │   ├── check_translated_targets.py
+│   │   ├── purge_stale_entries.py
+│   │   └── resolve_db_redirects.py
+│   │
+│   ├── qids/
+│   │   ├── __init__.py
+│   │   ├── build_qid_tables.py
+│   │   ├── find_missing_qids.py
+│   │   └── resolve_merged_qids.py
+│   │
+│   ├── reports/
+│   │   ├── __init__.py
+│   │   ├── missing_rtt_category.py
+│   │   └── new_pages_import_history.py
+│   │
 │   ├── translations/
 │   │   ├── __init__.py
 │   │   └── link_published_user_pages.py
 │   │
 │   ├── wikidata_sync/
-│   │   │
-│   │   ├── p11143/
-│   │   │   ├── __init__.py
-│   │   │   └── sync_p11143.py
-│   │   │
-│   │   ├── unlinked_wikibase/
-│   │   │   ├── __init__.py
-│   │   │   └── add_unlinked_tags.py
-│   │   │
-│   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   ├── add_unlinked_tags.py
+│   │   └── sync_p11143.py
 │   │
 │   ├── __init__.py
 │   └── README.md

@@ -10,10 +10,10 @@ import logging
 import os
 from pathlib import Path
 
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.pybot_helpers.db.to_sql import new_to_sql
-from src.pybot.pybot_helpers.md_core_helps.bots.check_title import valid_title
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.to_sql import new_to_sql
+from src.pybot.md_core_helps.bots.check_title import valid_title
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 

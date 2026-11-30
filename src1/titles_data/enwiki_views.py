@@ -12,9 +12,9 @@ from collections.abc import Iterator
 from typing import Any
 
 import tqdm
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.pybot_helpers.md_core_helps.apis.mw_views import PageviewsClient
-from src.pybot.pybot_helpers.md_core_helps.bots.en_to_md import enwiki_to_mdwiki
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.md_core_helps.apis.mw_views import PageviewsClient
+from src.pybot.md_core_helps.bots.en_to_md import enwiki_to_mdwiki
 
 logger = logging.getLogger(__name__)
 

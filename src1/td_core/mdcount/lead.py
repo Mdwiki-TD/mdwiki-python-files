@@ -2,7 +2,7 @@ import logging
 import re
 
 import wikitextparser as wtp
-from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
+from src.pybot.md_core_helps.apis import mdwiki_api_call
 
 logger = logging.getLogger(__name__)
 

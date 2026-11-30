@@ -1,17 +1,17 @@
 #!/usr/bin/python3
 """
 
-from src.pybot.pybot_helpers.td_core.after_translate.bots.add_to_mdwiki import add_to_mdwiki_sql
+from src.pybot.td_core.after_translate.bots.add_to_mdwiki import add_to_mdwiki_sql
 
 """
 
 import logging
 import time
 
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 from pymysql.converters import escape_string
-from src.pybot.pybot_helpers.td_core.after_translate.bots.add_to_pages_users_db import add_to_mdwiki_sql_users
-from src.pybot.pybot_helpers.td_core.after_translate.bots.fixcat import cat_for_pages
+from src.pybot.td_core.after_translate.bots.add_to_pages_users_db import add_to_mdwiki_sql_users
+from src.pybot.td_core.after_translate.bots.fixcat import cat_for_pages
 
 logger = logging.getLogger(__name__)
 

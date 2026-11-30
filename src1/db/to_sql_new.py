@@ -12,7 +12,7 @@ from collections.abc import Callable
 from typing import Any
 
 import tqdm
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 

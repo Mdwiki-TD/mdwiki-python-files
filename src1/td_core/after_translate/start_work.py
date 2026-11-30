@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """
-from src.pybot.pybot_helpers.td_core.after_translate import start_work
+from src.pybot.td_core.after_translate import start_work
 # start_work.start(result, lange, tgd, tgd_by_md, tit_user_lang)
 # start_work.work_not_pages()
 """
@@ -9,9 +9,9 @@ import logging
 import re
 import sys
 
-from src.pybot.pybot_helpers.md_core_helps.bots import py_tools
-from src.pybot.pybot_helpers.td_core.after_translate.bots.fixcat import cat_for_pages
-from src.pybot.pybot_helpers.td_core.after_translate.bots.users_pages import not_pages
+from src.pybot.md_core_helps.bots import py_tools
+from src.pybot.td_core.after_translate.bots.fixcat import cat_for_pages
+from src.pybot.td_core.after_translate.bots.users_pages import not_pages
 
 logger = logging.getLogger(__name__)
 

@@ -17,9 +17,9 @@ import sys
 
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.prior import get_them
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
-from src.pybot.pybot_helpers.mdwiki_api.wiki_page import mainpage
+from src.pybot.md_core_helps.one_time.prior import get_them
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.mdwiki_api.wiki_page import mainpage
 from newapi import change_codes
 
 logger = logging.getLogger(__name__)

@@ -32,7 +32,7 @@ import os
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.prior import get_them
+from src.pybot.md_core_helps.one_time.prior import get_them
 
 logger = logging.getLogger(__name__)
 

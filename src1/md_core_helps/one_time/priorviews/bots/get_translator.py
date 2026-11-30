@@ -9,14 +9,14 @@ import sys
 from urllib.parse import urlencode
 
 import requests
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps
 
 logger = logging.getLogger(__name__)
 
 
 """
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import get_translator
+from src.pybot.md_core_helps.one_time.priorviews.bots import get_translator
 # tt = get_translator.get_au(title, lang)
 
 """

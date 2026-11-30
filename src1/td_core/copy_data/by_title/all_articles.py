@@ -5,9 +5,9 @@ REPLACED BY update_category_members/worker.py
 """
 
 import logging
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.pybot_helpers.db.to_sql_new import insert_dict
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.db.to_sql_new import insert_dict
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 

@@ -9,7 +9,7 @@ import logging
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 """
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import count_words
+from src.pybot.md_core_helps.one_time.priorviews.bots import count_words
 tt = count_words.get_words(title, lang)
 
 """

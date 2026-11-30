@@ -12,11 +12,11 @@ import logging
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import helps, w_all
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists import creators, translators, views, words
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists.creators_to_translators import creators_as_translators
-from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang, sects_links_langlinks
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.md_core_helps.one_time.priorviews.bots import helps, w_all
+from src.pybot.md_core_helps.one_time.priorviews.lists import creators, translators, views, words
+from src.pybot.md_core_helps.one_time.priorviews.lists.creators_to_translators import creators_as_translators
+from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang, sects_links_langlinks
+from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

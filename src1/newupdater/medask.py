@@ -21,8 +21,8 @@ if Dir := Path(__file__).parent.parent:
 import mdapi
 from new_updater import work_on_text
 
-from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import NewApi
+from src.pybot.md_core_helps.apis import mdwiki_api_call
+from src.pybot.mdwiki_api.mdwiki_page import NewApi
 
 logger = logging.getLogger(__name__)
 

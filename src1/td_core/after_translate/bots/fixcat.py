@@ -10,8 +10,8 @@ import logging
 import sys
 
 import tqdm
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.mdwiki_api.mdwiki_page import CatDepth
 from pymysql.converters import escape_string
 
 logger = logging.getLogger(__name__)

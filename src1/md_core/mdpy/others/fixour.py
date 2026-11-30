@@ -3,7 +3,7 @@
 
 import re
 
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 numbers = {1: 20000, "done": 0}
 

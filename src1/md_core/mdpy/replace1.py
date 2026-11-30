@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 
