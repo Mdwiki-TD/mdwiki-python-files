@@ -11,13 +11,14 @@ except Exception as e:
 
 user_script_paths = [
     "I:/MD_TOOLS/mdwiki.toolforge.org/PYTHON_REPOS/pybot/src",
-    "I:/MD_TOOLS/mdwiki.toolforge.org/PYTHON_REPOS/pybot/src/pybot",
+    "I:/MD_TOOLS/mdwiki.toolforge.org/PYTHON_REPOS/pybot/src/newpybot",
 ]
 
 if os.getenv("APP_ENV") == "production":
     user_script_paths = [
-        "/data/project/mdwiki",
-        "/data/project/mdwiki/pybot",
+        # "/data/project/mdwiki/pybot",
+        "/data/project/mdwiki/NEW_PYBOT_REPO",
+        "/data/project/mdwiki/NEW_PYBOT_REPO/newpybot",
     ]
 
 _ver = sys.version_info[:3]
@@ -36,19 +37,9 @@ for _u_path in user_script_paths.copy():
 
 _bots = [
     "__main__",
-    "copy_text",
-    "copy_to_en",
-    "db",
-    "find_replace_bot",
-    "fix_use",
-    "md_core",
-    "md_core_helps",
-    "mdwiki_api",
-    "named_param",
-    "newapi",
-    "newupdater",
-    "td_core",
-    "wprefs",
+    "pybot",
+    "newpybot",
+    "python_entries",
 ]
 
 for _bot in _bots:
