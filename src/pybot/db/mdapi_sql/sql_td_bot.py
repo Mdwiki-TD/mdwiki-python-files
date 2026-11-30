@@ -22,7 +22,7 @@ class DbConfig:
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {
-            "db": self.db_name,
+            "database": self.db_name,
             "host": self.db_host,
             "user": self.db_user,
             "password": self.db_password,
