@@ -43,4 +43,5 @@ _bots = [
 ]
 
 for _bot in _bots:
-    _setup_logging(name=_bot, level="INFO")
+    level = "DEBUG" if "debug" in sys.argv else "INFO"
+    _setup_logging(name=_bot, level=level)
