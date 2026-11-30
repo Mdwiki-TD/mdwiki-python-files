@@ -12,7 +12,7 @@ $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/get_red.py
 
 ### check_titles.py
 
-Validates translated article targets across all Wikipedia language editions. For each entry in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to `User:Mr. Ibrahem/tofix` on MDWiki.
+Validates translated article targets across all Wikipedia language editions. For each `target` in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to `User:Mr. Ibrahem/tofix` on MDWiki.
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/check_titles.py
