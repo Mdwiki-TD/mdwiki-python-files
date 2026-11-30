@@ -4,7 +4,7 @@ Usage:
 
 python3 c9/pwb.py td_core/mdpages/create_qids
 
-from td_core.mdpages.create_qids import create_qids
+from src.pybot.pybot_helpers.td_core.mdpages.create_qids import create_qids
 
 """
 

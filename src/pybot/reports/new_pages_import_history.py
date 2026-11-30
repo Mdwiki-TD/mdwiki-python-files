@@ -17,7 +17,7 @@ import logging
 import sys
 from pathlib import Path
 
-from md_core_helps.apis import mdwiki_api_call
+from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
 
 logger = logging.getLogger(__name__)
 

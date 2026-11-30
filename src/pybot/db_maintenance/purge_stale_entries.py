@@ -12,7 +12,7 @@ USED IN mdwiki-jobs.yaml
 
 import logging
 
-from db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 

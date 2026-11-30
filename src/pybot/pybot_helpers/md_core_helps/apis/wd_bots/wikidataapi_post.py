@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
+from src.pybot.pybot_helpers.md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
 
 """
 

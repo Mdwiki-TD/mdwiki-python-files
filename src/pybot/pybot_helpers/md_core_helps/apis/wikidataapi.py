@@ -8,7 +8,7 @@ import sys
 
 from src.pybot.pybot_helpers.md_core_helps.apis.wd_bots import wd_rest_new
 
-# from md_core_helps.apis.wd_bots.wd_post_new import post_it
+# from src.pybot.pybot_helpers.md_core_helps.apis.wd_bots.wd_post_new import post_it
 from src.pybot.pybot_helpers.md_core_helps.apis.wd_bots.wikidataapi_post import post_it
 
 logger = logging.getLogger(__name__)

@@ -11,8 +11,8 @@ python3 c9/pwb.py md_core/mdpy/orred
 
 import logging
 
-from db.mdapi_sql.services import sql_for_mdwiki
-from mdwiki_api.wiki_page import MainPage, NewApi
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
+from src.pybot.pybot_helpers.mdwiki_api.wiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 

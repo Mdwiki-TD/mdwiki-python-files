@@ -217,10 +217,10 @@ def cash_wd() -> None:
 
     missing["langs"] = missing_langs
 
-    noqids = sorted([x for x in titles if x not in en_to_md.mdtitle_to_qid])
+    # noqids = sorted([x for x in titles if x not in en_to_md.mdtitle_to_qid])
 
-    with open(paths.json_files.noqids, "w", encoding="utf-8") as dd:
-        json.dump(noqids, dd)
+    # with open(paths.json_files.noqids, "w", encoding="utf-8") as dd:
+    #     json.dump(noqids, dd)
 
     # redirects_qids
     # mis_qids

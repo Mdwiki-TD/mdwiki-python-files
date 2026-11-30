@@ -12,9 +12,9 @@ import logging
 import re
 import sys
 
-from md_core_helps.apis import mdwiki_api_call
-from md_core_helps.bots import py_tools
-from mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
+from src.pybot.pybot_helpers.md_core_helps.bots import py_tools
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

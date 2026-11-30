@@ -17,11 +17,11 @@ USED IN mdwiki-jobs.yaml
 import logging
 import sys
 
-from db.mdapi_sql.services import sql_qids
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_qids
 from wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
-from md_core_helps.apis import wiki_api
-from md_core_helps.bots.check_title import valid_title
-from td_core.mdpages.create_qids import create_qids
+from src.pybot.pybot_helpers.md_core_helps.apis import wiki_api
+from src.pybot.pybot_helpers.md_core_helps.bots.check_title import valid_title
+from src.pybot.pybot_helpers.td_core.mdpages.create_qids import create_qids
 
 logger = logging.getLogger(__name__)
 

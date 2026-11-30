@@ -10,8 +10,8 @@ import logging
 import sys
 
 from md_core.mdpy.fixref.fixref_text_new import fix_ref_template
-from md_core_helps.apis import mdwiki_api_call
-from mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.pybot_helpers.md_core_helps.apis import mdwiki_api_call
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 

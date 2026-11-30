@@ -9,8 +9,8 @@ import logging
 import sys
 from pathlib import Path
 
-from mdwiki_api.mdwiki_page import CatDepth
-from mdwiki_api.wiki_page import mainpage
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth
+from src.pybot.pybot_helpers.mdwiki_api.wiki_page import mainpage
 from newapi import change_codes
 
 logger = logging.getLogger(__name__)

@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.wikiblame.bot import get_blame #first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
+from src.pybot.pybot_helpers.md_core_helps.one_time.wikiblame.bot import get_blame #first, result = get_blame({"lang": "es", "article": "Letrina " ,"needle": "Till2014"})
 
 """
 

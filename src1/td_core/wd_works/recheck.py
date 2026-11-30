@@ -11,9 +11,9 @@ import logging
 import sys
 
 from db import WikiReplicaDB
-from db.mdapi_sql.services import sql_for_mdwiki, sql_qids
-from md_core_helps.apis import wikidataapi
-from md_core_helps.bots import en_to_md
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki, sql_qids
+from src.pybot.pybot_helpers.md_core_helps.apis import wikidataapi
+from src.pybot.pybot_helpers.md_core_helps.bots import en_to_md
 from pymysql.converters import escape_string
 
 logger = logging.getLogger(__name__)

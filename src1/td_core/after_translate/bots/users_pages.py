@@ -2,7 +2,7 @@
 """
 
 Usage:
-from td_core.after_translate.bots.users_pages import not_pages
+from src.pybot.pybot_helpers.td_core.after_translate.bots.users_pages import not_pages
 
 """
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import tqdm
 
-from mdwiki_api.mdwiki_page import MainPage, NewApi
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import MainPage, NewApi
 
 logger = logging.getLogger(__name__)
 

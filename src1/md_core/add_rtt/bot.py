@@ -9,7 +9,7 @@ import logging
 
 import wikitextparser as wtp
 
-from mdwiki_api.mdwiki_page import CatDepth, NewApi, md_MainPage
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import CatDepth, NewApi, md_MainPage
 
 logger = logging.getLogger(__name__)
 api_new = NewApi("www", family="mdwiki")

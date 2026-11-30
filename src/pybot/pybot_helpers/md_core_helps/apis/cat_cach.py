@@ -3,8 +3,8 @@
 
 python3 c9/pwb.py apis/cat_cach
 
-from md_core_helps.apis import cat_cach
-from md_core_helps.apis.cat_cach import cat_depth
+from src.pybot.pybot_helpers.md_core_helps.apis import cat_cach
+from src.pybot.pybot_helpers.md_core_helps.apis.cat_cach import cat_depth
 all_pages = cat_cach.from_cache()
 
 USED IN mdwiki-jobs.yaml

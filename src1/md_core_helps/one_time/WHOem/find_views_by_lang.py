@@ -12,7 +12,7 @@ import os
 import sys
 from pathlib import Path
 
-from md_core_helps.apis.mw_views import PageviewsClient
+from src.pybot.pybot_helpers.md_core_helps.apis.mw_views import PageviewsClient
 
 logger = logging.getLogger(__name__)
 

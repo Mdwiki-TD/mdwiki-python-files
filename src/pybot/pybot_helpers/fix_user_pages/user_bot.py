@@ -4,8 +4,8 @@
 
 import logging
 
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-from db_maintenance.check_titles_helps import users_infos, wikipage
+from ..db.mdapi_sql.services import sql_for_mdwiki
+from ..check_titles_helps import users_infos, wikipage
 
 logger = logging.getLogger(__name__)
 

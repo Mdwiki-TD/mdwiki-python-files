@@ -18,8 +18,8 @@ import sys
 from pathlib import Path
 
 import wikitextparser
-from md_core_helps.one_time.prior import text_bot
-from mdwiki_api.mdwiki_page import md_MainPage
+from src.pybot.pybot_helpers.md_core_helps.one_time.prior import text_bot
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

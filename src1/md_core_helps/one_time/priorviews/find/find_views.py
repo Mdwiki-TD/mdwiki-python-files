@@ -14,9 +14,9 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from md_core_helps.apis.mw_views import PageviewsClient
-from md_core_helps.one_time.priorviews.bots import helps
-from md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
+from src.pybot.pybot_helpers.md_core_helps.apis.mw_views import PageviewsClient
+from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.bots import helps
+from src.pybot.pybot_helpers.md_core_helps.one_time.priorviews.lists.links_by_section import sects_links_langlinks
 
 logger = logging.getLogger(__name__)
 

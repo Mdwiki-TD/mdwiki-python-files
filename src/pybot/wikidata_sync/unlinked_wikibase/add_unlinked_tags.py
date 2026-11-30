@@ -15,11 +15,11 @@ import logging
 import re
 import sys
 
-from md_core_helps.bots.check_title import valid_title
-from mdwiki_api.mdwiki_page import NewApi, md_MainPage
+from src.pybot.pybot_helpers.md_core_helps.bots.check_title import valid_title
+from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import NewApi, md_MainPage
 
 
-from db.mdapi_sql.services import sql_qids, sql_qids_others
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_qids, sql_qids_others
 
 logger = logging.getLogger(__name__)
 

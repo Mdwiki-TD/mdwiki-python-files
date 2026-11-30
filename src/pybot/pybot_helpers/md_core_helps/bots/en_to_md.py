@@ -22,6 +22,7 @@ from src.pybot.pybot_helpers.td_core.td_dirs import paths
 logger = logging.getLogger(__name__)
 
 enwiki_to_mdwiki = {}
+mdtitle_to_qid = {}
 
 
 def make_mdwiki_list() -> None:

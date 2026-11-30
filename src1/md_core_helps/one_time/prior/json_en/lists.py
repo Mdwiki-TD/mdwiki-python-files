@@ -1,6 +1,6 @@
 """
 
-from md_core_helps.one_time.prior.json_en.lists import json_en_all
+from src.pybot.pybot_helpers.md_core_helps.one_time.prior.json_en.lists import json_en_all
 # tab = json_en_all.get(en, {})# {'extlinks': extlinks, 'refsname': refsname}
 
 """

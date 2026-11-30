@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from td_core.mdcount.bots.countref_bots import count_ref_from_text
+from src.pybot.pybot_helpers.td_core.mdcount.bots.countref_bots import count_ref_from_text
 
 """
 

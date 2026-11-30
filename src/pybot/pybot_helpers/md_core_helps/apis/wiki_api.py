@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from md_core_helps.apis import wiki_api
+from src.pybot.pybot_helpers.md_core_helps.apis import wiki_api
 # wiki_api.submit_api( params, site="en", returnjson = False )
 
 """

@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-from mdwiki_api.wiki_page import mainpage, newapi
+from src.pybot.pybot_helpers.mdwiki_api.wiki_page import mainpage, newapi
 
 logger = logging.getLogger(__name__)
 

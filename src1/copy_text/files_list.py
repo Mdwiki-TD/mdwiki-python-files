@@ -10,8 +10,8 @@ import json
 import logging
 from pathlib import Path
 
-from db.mdapi_sql import sql_for_mdwiki
-from md_core_helps.apis.cat_cach import cat_depth
+from src.pybot.pybot_helpers.db.mdapi_sql import sql_for_mdwiki
+from src.pybot.pybot_helpers.md_core_helps.apis.cat_cach import cat_depth
 
 logger = logging.getLogger(__name__)
 

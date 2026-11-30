@@ -1,5 +1,5 @@
 """
-from md_core_helps.apis.sup.su_login import get_mwclient_site
+from src.pybot.pybot_helpers.md_core_helps.apis.sup.su_login import get_mwclient_site
 """
 
 import logging
