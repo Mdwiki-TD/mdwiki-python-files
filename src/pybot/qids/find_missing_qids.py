@@ -157,7 +157,3 @@ def start() -> None:
     empty_qids_wrk(empty_qids)
 
     to_add_wrk(to_add, noqids)
-
-
-if __name__ == "__main__":
-    start()

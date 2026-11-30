@@ -129,7 +129,3 @@ def main() -> None:
     logger.info(report_text)
 
     save_report(report_text)
-
-
-if __name__ == "__main__":
-    main()

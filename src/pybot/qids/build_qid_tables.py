@@ -103,7 +103,3 @@ def start() -> None:
         new_qids = remove_in_db_elements(new_qids, ALL_QIDS["other"], ALL_QIDS["td"])
 
         add_q(new_qids, ty)
-
-
-if __name__ == "__main__":
-    start()

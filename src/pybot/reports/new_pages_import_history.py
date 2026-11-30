@@ -24,28 +24,10 @@ logger = logging.getLogger(__name__)
 
 Dir = Path(__file__).parent
 
-NewList = {}
 
-date_before_20200701 = Dir / "date_before_20200701.txt"
+def get_timestamp(titles):
 
-fakalist = []
-
-if date_before_20200701.exists():
-    fska = date_before_20200701.read_text()
-    fakalist = [x.strip().split("]]")[0].replace("[[", "").strip() for x in fska.split("\n")]
-
-listo = mdwiki_api_call.get_all_pages("!", namespace="0")
-listo = [x for x in listo if x not in fakalist]
-
-if "200" in sys.argv:
-    listo = listo[:200]
-
-logger.info(f"len of listo: {len(listo)}")
-
-
-def get_timestamp(titles) -> None:
-
-    global NewList
+    new_list = {}
 
     for num, page in enumerate(titles, start=1):
         params = {
@@ -64,72 +46,95 @@ def get_timestamp(titles) -> None:
         kk = hh.get("query", {}).get("pages", {})
         for _, vav in kk.items():
             timestamp = vav.get("revisions", [{"timestamp": ""}])[0].get("timestamp", "")
-            NewList[page] = timestamp
+            new_list[page] = timestamp
 
         if str(num).endswith("00"):
             logger.info("page:%d:%s", num, page)
+    return new_list
 
 
-get_timestamp(listo)
+def main():
 
-laly = [[int(io.split("T")[0].replace("-", "")), x] for x, io in NewList.items() if io.split("T")[0].replace("-", "")]
-laly.sort(reverse=True)
+    date_before_20200701 = Dir / "date_before_20200701.txt"
 
-logger.info(f"has {len(laly)} pages. ")
+    fakalist = []
 
-if not laly:
-    exit()
+    if date_before_20200701.exists():
+        fska = date_before_20200701.read_text()
+        fakalist = [x.strip().split("]]")[0].replace("[[", "").strip() for x in fska.split("\n")]
 
-new = [[z, g] for z, g in laly if z > 20200701]
-new.sort(reverse=True)
+    listo = mdwiki_api_call.get_all_pages("!", namespace="0")
+    listo = [x for x in listo if x not in fakalist]
 
-old = [[z, g] for z, g in laly if z < 20200701]
-old.sort(reverse=True)
+    if "200" in sys.argv:
+        listo = listo[:200]
 
-logger.info(f"we have {len(old)} pages with date < 20200701. ")
-logger.info(f"we have {len(new)} pages with date > 20200701. ")
+    logger.info(f"len of listo: {len(listo)}")
 
-masha = "\n".join([f"{s}" for d, s in new])
+    new_list = get_timestamp(listo)
 
-with open(f"{Dir}/date_after_20200701.txt", "w", encoding="utf-8") as logfil3e:
-    logfil3e.write(masha)
+    laly = [
+        [int(io.split("T")[0].replace("-", "")), x] for x, io in new_list.items() if io.split("T")[0].replace("-", "")
+    ]
+    laly.sort(reverse=True)
 
-masha3 = "\n".join([f"{ss}" for ds, ss in old])
+    logger.info(f"has {len(laly)} pages. ")
 
-with open(f"{Dir}/date_before_20200701.txt", "w", encoding="utf-8") as ooo:
-    ooo.write(masha3)
+    if not laly:
+        return
 
-text = f"""
-* all pages: {len(laly)}
-** pages with date < 20200701: {len(old)}
-** pages with date > 20200701: {len(new)}
-"""
-text += """
---~~~~
-{| class="wikitable sortable"
-|-
-! #
-! Title
-! Creation date
-! Import history
-"""
-numb = 0
-for Date, pag in new:
-    numb += 1
-    url = "https://" + "mdwiki.toolforge.org/import-history.php?code=James%2399&title={{urlencode:" + pag + "}}"
-    text += "|-\n| %d || [[%s]] || %s || [%s ] \n" % (numb, pag, Date, url)
+    new = [[z, g] for z, g in laly if z > 20200701]
+    new.sort(reverse=True)
 
-text += """|-
-|}
-"""
+    old = [[z, g] for z, g in laly if z < 20200701]
+    old.sort(reverse=True)
 
-mdwiki_api_call.page_put(
-    newtext=text,
-    summary="update",
-    title="User:Mr. Ibrahem/pages",
-)
+    logger.info(f"we have {len(old)} pages with date < 20200701. ")
+    logger.info(f"we have {len(new)} pages with date > 20200701. ")
+
+    masha = "\n".join([f"{s}" for d, s in new])
+
+    with open(f"{Dir}/date_after_20200701.txt", "w", encoding="utf-8") as logfil3e:
+        logfil3e.write(masha)
+
+    masha3 = "\n".join([f"{ss}" for ds, ss in old])
+
+    with open(f"{Dir}/date_before_20200701.txt", "w", encoding="utf-8") as ooo:
+        ooo.write(masha3)
+
+    text_list = [
+        f"* all pages: {len(laly)}",
+        f"** pages with date < 20200701: {len(old)}",
+        f"** pages with date > 20200701: {len(new)}",
+        "--~~~~",
+        "{| class='wikitable sortable'",
+        "|-",
+        "! #",
+        "! Title",
+        "! Creation date",
+        "! Import history",
+    ]
+
+    numb = 0
+    for Date, pag in new:
+        numb += 1
+        url = "https://" + "mdwiki.toolforge.org/import-history.php?code=James%2399&title={{urlencode:" + pag + "}}"
+        line = "|-\n| %d || [[%s]] || %s || [%s ]" % (numb, pag, Date, url)
+
+        text_list.append(line)
+
+    text_list.append("|-")
+    text_list.append("|}")
+
+    text = "\n".join(text_list)
+
+    mdwiki_api_call.page_put(
+        newtext=text,
+        summary="update",
+        title="User:Mr. Ibrahem/pages",
+    )
 
 
 __all__ = [
-    "get_timestamp",
+    "main",
 ]

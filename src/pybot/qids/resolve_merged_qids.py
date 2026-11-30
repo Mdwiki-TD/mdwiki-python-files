@@ -117,7 +117,3 @@ def start() -> None:
 
     for ty in tys:
         do(ty)
-
-
-if __name__ == "__main__":
-    start()

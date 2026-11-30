@@ -17,8 +17,8 @@ import sys
 from typing import Any
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from mdw.p11143_bot.filter_helps import remove_in_db_elements
-from mdw.p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
+from p11143_bot.filter_helps import remove_in_db_elements
+from p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
 
 from db.mdapi_sql.services import sql_for_mdwiki
 
@@ -137,7 +137,3 @@ def start() -> None:
         new_qids = remove_in_db_elements(new_qids, ALL_QIDS["other"], ALL_QIDS["td"])
 
         add_q(new_qids, ty)
-
-
-if __name__ == "__main__":
-    start()

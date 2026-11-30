@@ -178,7 +178,3 @@ def add_tag() -> None:
     for q, v in vals_d.items():
         if len(v) > 1:
             logger.error(f"duplicate: q:{q}, v:{v}")
-
-
-if __name__ == "__main__":
-    add_tag()

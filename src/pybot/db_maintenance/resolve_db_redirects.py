@@ -132,7 +132,3 @@ def start() -> None:
 
     if "nothers" not in sys.argv:
         get_pages(qids_others_title_to_qid)
-
-
-if __name__ == "__main__":
-    start()

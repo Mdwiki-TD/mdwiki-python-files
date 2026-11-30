@@ -22,7 +22,7 @@ import time
 import tqdm
 from db.mdapi_sql.services import sql_for_mdwiki
 from mdwiki_api.mdwiki_page import md_MainPage
-from td_core.db_maintenance.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
+from check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 
 logger = logging.getLogger(__name__)
 

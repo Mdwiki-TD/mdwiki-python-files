@@ -22,20 +22,23 @@ queries = {
     "in_process": "where add_date < DATE_SUB(current_timestamp(), INTERVAL 7 DAY) ",
 }
 
-for name, qua in queries.items():
-    logger.info(f"--- {name} ---")
 
-    qua_select = f"select * from {name} {qua}"
+def start() -> None:
 
-    pages = sql_for_mdwiki.mdwiki_sql_dict(qua_select)
+    for name, qua in queries.items():
+        logger.info(f"--- {name} ---")
 
-    for n, page in enumerate(pages, start=1):
-        print(name, n, page)
+        qua_select = f"select * from {name} {qua}"
 
-    qua_del = f"delete from {name} {qua}"
+        pages = sql_for_mdwiki.mdwiki_sql_dict(qua_select)
 
-    logger.info(qua_del)
+        for n, page in enumerate(pages, start=1):
+            print(name, n, page)
 
-    ty = sql_for_mdwiki.mdwiki_sql_update(qua_del)
+        qua_del = f"delete from {name} {qua}"
 
-    logger.info(ty)
+        logger.info(qua_del)
+
+        ty = sql_for_mdwiki.mdwiki_sql_update(qua_del)
+
+        logger.info(ty)
