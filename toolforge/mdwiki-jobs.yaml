@@ -79,7 +79,7 @@
 # ===== Monthly / semi-monthly jobs =====
 
 # 1st and 15th of each month at 21:00
-# source www/python/venv/bin/activate && cd ~/data && $HOME/www/python/venv/bin/python3 copy_rtt_members.py update
+# source ~/www/python/venv/bin/activate && cd ~/data && $HOME/www/python/venv/bin/python3 copy_rtt_members.py update
 - name: copyrtt
   command: "~/data/copy.sh"
   schedule: "0 21 1,15 * *"
