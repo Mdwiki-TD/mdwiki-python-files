@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-from pybot.workers.qids.find_missing_qids import start
+from newpybot.workers.qids.find_missing_qids import start
 
 if __name__ == "__main__":
     start()
