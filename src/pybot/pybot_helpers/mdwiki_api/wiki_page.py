@@ -6,6 +6,7 @@ import os
 from typing import Any
 
 from dotenv import load_dotenv
+
 from src.pybot.pybot_helpers.newapi import AllAPIS
 from src.pybot.pybot_helpers.newapi.client_wiki import bot_api
 

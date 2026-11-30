@@ -17,8 +17,9 @@ USED IN mdwiki-jobs.yaml
 import logging
 import sys
 
-from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_qids, sql_qids_others
 from wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
+
+from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_qids, sql_qids_others
 from src.pybot.pybot_helpers.td_core.td_other_qids.qids_help import (
     check_qids,
     get_o_qids_new,

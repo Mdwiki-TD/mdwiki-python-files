@@ -11,6 +11,7 @@ import sys
 from urllib.parse import urlencode
 
 import requests
+
 from src.pybot.pybot_helpers.md_core_helps.apis.user_accounts import password, username
 
 logger = logging.getLogger(__name__)

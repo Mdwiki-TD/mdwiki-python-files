@@ -20,9 +20,10 @@ import sys
 import time
 
 import tqdm
+
+from src.pybot.pybot_helpers.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 from src.pybot.pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
 from src.pybot.pybot_helpers.mdwiki_api.mdwiki_page import md_MainPage
-from src.pybot.pybot_helpers.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 
 logger = logging.getLogger(__name__)
 

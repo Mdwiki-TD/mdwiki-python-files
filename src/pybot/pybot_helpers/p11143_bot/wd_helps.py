@@ -8,8 +8,9 @@ import time
 from typing import Any
 from urllib.error import HTTPError, URLError
 
-from src.pybot.pybot_helpers.md_core_helps.apis import wikidataapi
 from SPARQLWrapper import JSON, SPARQLWrapper
+
+from src.pybot.pybot_helpers.md_core_helps.apis import wikidataapi
 
 logger = logging.getLogger(__name__)
 

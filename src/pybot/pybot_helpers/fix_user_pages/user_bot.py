@@ -1,11 +1,10 @@
 #!/usr/bin/python3
-"""
-"""
+""" """
 
 import logging
 
-from ..db.mdapi_sql.services import sql_for_mdwiki
 from ..check_titles_helps import users_infos, wikipage
+from ..db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 

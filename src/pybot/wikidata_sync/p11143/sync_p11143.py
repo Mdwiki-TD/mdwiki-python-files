@@ -16,12 +16,9 @@ import logging
 import sys
 from typing import Any
 
-from ...pybot_helpers.db.mdapi_sql.services import sql_qids, sql_qids_others
-from ...pybot_helpers.p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
-
-from ...pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki
-
+from ...pybot_helpers.db.mdapi_sql.services import sql_for_mdwiki, sql_qids, sql_qids_others
 from ...pybot_helpers.p11143_bot.filter_helps import remove_in_db_elements
+from ...pybot_helpers.p11143_bot.wd_helps import add_p11143_to_qids_in_wd, fix_in_wd, make_in_wd_tab
 
 logger = logging.getLogger(__name__)
 
