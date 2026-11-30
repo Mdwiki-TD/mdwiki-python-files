@@ -2,40 +2,17 @@
 
 ## To be moved to mdw.toolforge.org
 
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/p11143_bot/bot all add addq
-
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/unlinked_wikibase/bot
-
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/updates/io
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/updates/listo
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/updates/medicine_articles
+- [ ] python3 c9/pwb.py python_entries/wikidata_sync/sync_p11143.py all add addq
+- [ ] python3 c9/pwb.py python_entries/wikidata_sync/add_unlinked_tags.py
+- [ ] python3 c9/pwb.py python_entries/reports/missing_rtt_category.py
+- [ ] python3 c9/pwb.py python_entries/reports/new_pages_import_history.py
 
 ## All
 
--   [x] $HOME/local/bin/python3 c9/pwb.py copy_to_en/revid
-
--   [x] $HOME/local/bin/python3 c9/pwb.py md_core_helps/apis/cat_cach
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/copy_data/by_qid/sitelinks
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/copy_data/by_title/all_articles
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/check_translated_targets
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/days_7
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/get_red
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/fix_user_pages/bot
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdcount/countref newpages
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdcount/countref sql
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdcount/words newpages
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdpages/cashwd
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdpages/find_qids redirects add
-
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdpyget/enwiki_views
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/mdpyget/update_assessments
--   [ ] $HOME/local/bin/python3 c9/pwb.py td_core/mdpyget/sqlviews_new
--   [ ] $HOME/local/bin/python3 c9/pwb.py td_core/wd_works/recheck
-
--   [ ] $HOME/local/bin/python3 c9/pwb.py td_core/td_other_qids/fix_qids fix all
--   [ ] $HOME/local/bin/python3 c9/pwb.py td_core/td_other_qids/make_list all add
+- [ ] python3 c9/pwb.py python_entries/db_maintenance/check_translated_targets.py
+- [ ] python3 c9/pwb.py python_entries/db_maintenance/purge_stale_entries.py
+- [ ] python3 c9/pwb.py python_entries/db_maintenance/resolve_db_redirects.py
+- [ ] python3 c9/pwb.py python_entries/qids/build_qid_tables.py all add
+- [ ] python3 c9/pwb.py python_entries/qids/find_missing_qids.py redirects add
+- [ ] python3 c9/pwb.py python_entries/qids/resolve_merged_qids.py fix all
+- [ ] python3 c9/pwb.py python_entries/translations/link_published_user_pages.py
