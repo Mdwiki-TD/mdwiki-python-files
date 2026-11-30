@@ -8,7 +8,7 @@ removes duplicate entries where both old and new titles already exist.
 
 اصلاح التحويلات في قواعد البيانات
 
-python3 c9/pwb.py td_core/db_work/get_red
+python3 c9/pwb.py td_core/db_maintenance/resolve_db_redirects
 
 USED IN mdwiki-jobs.yaml
 """

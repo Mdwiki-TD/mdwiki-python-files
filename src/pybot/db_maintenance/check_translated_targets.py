@@ -8,9 +8,9 @@ report to User:Mr. Ibrahem/tofix on MDWiki.
 
 التحقق من المقالات التحويلات أو المحذوفة في الويكيات
 
-python3 c9/pwb.py td_core/db_work/check_titles -lang:ur
+python3 c9/pwb.py pybot/db_maintenance/check_translated_targets.py -lang:ur
 
-python3 c9/pwb.py td_core/db_work/check_titles test
+python3 c9/pwb.py pybot/db_maintenance/check_translated_targets.py test
 
 USED IN mdwiki-jobs.yaml
 """
@@ -22,7 +22,7 @@ import time
 import tqdm
 from db.mdapi_sql.services import sql_for_mdwiki
 from mdwiki_api.mdwiki_page import md_MainPage
-from td_core.db_work.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
+from td_core.db_maintenance.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 
 logger = logging.getLogger(__name__)
 

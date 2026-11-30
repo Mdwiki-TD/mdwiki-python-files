@@ -24,16 +24,16 @@ These 101 files are reachable from at least one active entry point through a tra
 | `md_core/mdpy/find_replace_bot/bot`       | `src/md_core/mdpy/find_replace_bot/bot.py`       |
 | `md_core/mdpy/fix_duplicate`              | `src/md_core/mdpy/fix_duplicate.py`              |
 | `md_core/p11143_bot/bot`                  | `src/md_core/p11143_bot/bot.py`                  |
-| `md_core/unlinked_wb/bot`                 | `src/md_core/unlinked_wb/bot.py`                 |
+| `md_core/unlinked_wikibase/bot`                 | `src/md_core/unlinked_wikibase/bot.py`                 |
 | `md_core/updates/io`                      | `src/md_core/updates/io.py`                      |
 | `md_core/updates/listo`                   | `src/md_core/updates/listo.py`                   |
 | `md_core/updates/medicine_articles`       | `src/md_core/updates/medicine_articles.py`       |
 | `md_core_helps/apis/cat_cach`             | `src/md_core_helps/apis/cat_cach.py`             |
 | `td_core/copy_data/by_qid/sitelinks`      | `src/td_core/copy_data/by_qid/sitelinks.py`      |
 | `td_core/copy_data/by_title/all_articles` | `src/td_core/copy_data/by_title/all_articles.py` |
-| `td_core/db_work/check_titles`            | `src/td_core/db_work/check_titles.py`            |
-| `td_core/db_work/days_7`                  | `src/td_core/db_work/days_7.py`                  |
-| `td_core/db_work/get_red`                 | `src/td_core/db_work/get_red.py`                 |
+| `td_core/db_maintenance/check_translated_targets`            | `src/td_core/db_maintenance/check_translated_targets.py`            |
+| `td_core/db_maintenance/days_7`                  | `src/td_core/db_maintenance/days_7.py`                  |
+| `td_core/db_maintenance/get_red`                 | `src/td_core/db_maintenance/get_red.py`                 |
 | `td_core/fix_user_pages/bot`              | `src/td_core/fix_user_pages/bot.py`              |
 | `td_core/mdcount/countref`                | `src/td_core/mdcount/countref.py`                |
 | `td_core/mdcount/words`                   | `src/td_core/mdcount/words.py`                   |
@@ -69,8 +69,8 @@ src/md_core/mdpy/find_replace_bot/one_job.py
 src/md_core/p11143_bot/__init__.py
 src/md_core/p11143_bot/filter_helps.py
 src/md_core/p11143_bot/wd_helps.py
-src/md_core/unlinked_wb/__init__.py
-src/md_core/unlinked_wb/hlps.py
+src/md_core/unlinked_wikibase/__init__.py
+src/md_core/unlinked_wikibase/hlps.py
 src/md_core/updates/__init__.py
 src/md_core_helps/__init__.py
 src/md_core_helps/apis/__init__.py
@@ -100,8 +100,8 @@ src/td_core/__init__.py
 src/td_core/copy_data/__init__.py
 src/td_core/copy_data/by_qid/__init__.py
 src/td_core/copy_data/by_title/__init__.py
-src/td_core/db_work/__init__.py
-src/td_core/db_work/check_titles_helps.py
+src/td_core/db_maintenance/__init__.py
+src/td_core/db_maintenance/check_titles_helps.py
 src/td_core/fix_user_pages/__init__.py
 src/td_core/fix_user_pages/fix_it_db_new.py
 src/td_core/fix_user_pages/user_bot.py

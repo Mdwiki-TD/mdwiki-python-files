@@ -50,7 +50,7 @@ def get_full_translate():
 | #   | File                                   | Line  | Old Code                                                                          | Notes                               |
 | --- | -------------------------------------- | ----- | --------------------------------------------------------------------------------- | ----------------------------------- |
 | 5   | `src/md_core/mdpy/bots/en_to_md.py`    | 35    | `mdtitle_to_qid = sql_qids.get_all_qids()`                                        | Used as dict mapping `{title: qid}` |
-| 6   | `src/td_core/db_work/get_red.py`       | 19-20 | Two DB queries: `qids_title_to_qid` and `qids_others_title_to_qid`                | `.get(old_title)` dict lookups      |
+| 6   | `src/td_core/db_maintenance/get_red.py`       | 19-20 | Two DB queries: `qids_title_to_qid` and `qids_others_title_to_qid`                | `.get(old_title)` dict lookups      |
 | 7   | `src/td_core/mdpages/find_qids.py`     | 24-30 | `qids = sql_qids.get_all_qids()` + two derived variables `qids_already`, `noqids` | `.items()`, `.get()`, `len()`       |
 | 8   | `src/md_core/mdpy/others/copy_qids.py` | 19    | `in_qids = sql_qids.get_all_qids()`                                               | `.get(title)`, `title in in_qids`   |
 

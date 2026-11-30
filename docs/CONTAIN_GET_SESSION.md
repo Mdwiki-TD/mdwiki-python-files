@@ -39,8 +39,8 @@ raw `text()` queries:
 | 15  | `td_core/copy_data/copy_enwiki_pageviews.py`            | `enwiki_pageviews` SELECT                 |
 | 16  | `td_core/copy_data/copy_assessments.py`                 | `assessments` SELECT                      |
 | 17  | `td_core/copy_data/by_qid/sitelinks.py`                 | `all_qids_exists` + `qids` SELECT         |
-| 18  | `td_core/db_work/days_7.py`                             | `pages` SELECT/UPDATE                     |
-| 19  | `td_core/db_work/check_titles.py`                       | `pages` + `pages_users` SELECT            |
+| 18  | `td_core/db_maintenance/days_7.py`                             | `pages` SELECT/UPDATE                     |
+| 19  | `td_core/db_maintenance/check_translated_targets.py`                       | `pages` + `pages_users` SELECT            |
 | 20  | `td_core/fix_user_pages/bot.py`                         | `pages_users_to_main` SELECT              |
 | 21  | `td_core/fix_user_pages/del_records.py`                         | `pages_users_to_main` DEL                 |
 | 22  | `td_core/fix_user_pages/fix_it_db.py`                   | `words` SELECT + `pages` INSERT/DEL       |
@@ -123,7 +123,7 @@ with get_session() as session:
 | `get_pages.py`             | `SELECT from pages` + `SELECT from pages_users`                                                                                |
 | `orred.py`                 | `SELECT title, target FROM pages WHERE ...`                                                                                    |
 | `days_7.py`                | `SELECT from pages` + `UPDATE pages`                                                                                           |
-| `check_titles.py`          | `SELECT from pages` + `pages_users`                                                                                            |
+| `check_translated_targets.py`          | `SELECT from pages` + `pages_users`                                                                                            |
 
 **Action:** Add missing query methods:
 
@@ -163,7 +163,7 @@ For each of the 27 files, in groups:
 3. **after_translate group** (4 files): `fixcat.py`, `add_to_pages_users_db.py`,
    `add_to_mdwiki.py`, `get_pages.py`
 
-4. **db_work group** (2 files): `days_7.py`, `check_titles.py`
+4. **db_maintenance group** (2 files): `days_7.py`, `check_translated_targets.py`
 
 5. **Remaining** (5 files): `wprefs/bot.py`, `orred.py`, `copy_qids.py`,
    `recheck.py`, `sitelinks.py`

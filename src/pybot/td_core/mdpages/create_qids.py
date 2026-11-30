@@ -11,7 +11,7 @@ from td_core.mdpages.create_qids import create_qids
 import logging
 
 from db.mdapi_sql.services import sql_qids
-from mdw.unlinked_wb.bot import add_un_linked_wb
+from wikidata_sync.unlinked_wikibase.add_unlinked_tags import add_un_linked_wb
 from md_core_helps.apis import wikidataapi
 
 logger = logging.getLogger(__name__)

@@ -7,9 +7,9 @@ title-QID pairs to the database, and tags newly discovered pages with
 the unlinked wikibase tag on MDWiki.
 
 Usage:
-# python3 c9/pwb.py td_core/td_other_qids/make_list -td add
-# python3 c9/pwb.py td_core/td_other_qids/make_list -others add
-# python3 c9/pwb.py td_core/td_other_qids/make_list add
+# python3 c9/pwb.py td_core/td_other_qids/build_qid_tables -td add
+# python3 c9/pwb.py td_core/td_other_qids/build_qid_tables -others add
+# python3 c9/pwb.py td_core/td_other_qids/build_qid_tables add
 
 USED IN mdwiki-jobs.yaml
 """
@@ -18,7 +18,7 @@ import logging
 import sys
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from mdw.unlinked_wb.bot import work_un
+from wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
 from td_core.td_other_qids.qids_help import (
     check_qids,
     get_o_qids_new,

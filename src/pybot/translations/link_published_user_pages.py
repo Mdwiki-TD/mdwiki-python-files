@@ -10,8 +10,8 @@ the translation tracking database with the new target and author info.
 1. ربطها بويكي بيانات
 2. تحديث بيانات الترجمة في قاعدة البيانات
 
-python3 c9/pwb.py td_core/fix_user_pages/bot test -lang:ar
-python3 c9/pwb.py td_core/fix_user_pages/bot addall
+python3 c9/pwb.py td_core/fix_user_pages/link_published_user_pages test -lang:ar
+python3 c9/pwb.py td_core/fix_user_pages/link_published_user_pages addall
 
 USED IN mdwiki-jobs.yaml
 
@@ -23,7 +23,7 @@ import sys
 
 import tqdm
 from db.mdapi_sql.services import sql_for_mdwiki
-from td_core.db_work.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
+from db_maintenance.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
 
 from fix_user_pages.fix_it_db_new import work_in_new_tabs_to_db_new
 from fix_user_pages.user_bot import get_new_user

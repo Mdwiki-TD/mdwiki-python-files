@@ -7,11 +7,11 @@ User:Mr. Ibrahem/List on MDWiki.
 
 تحديث صفحة User:Mr. Ibrahem/List
 
-python mdwiki/mdpy/listo.py save
+python mdwiki/mdpy/missing_rtt_category.py save
 
-python3 $HOME/pybot/src/md_core/mdpy/listo.py save
+python3 $HOME/pybot/src/md_core/mdpy/missing_rtt_category.py save
 
-python3 c9/pwb.py md_core/mdpy/listo save
+python3 c9/pwb.py md_core/mdpy/missing_rtt_category save
 
 USED IN mdwiki-jobs.yaml
 """
@@ -123,7 +123,7 @@ def main() -> None:
 
     missing_articles = [x for x in links if x not in category_pages]
     missing_redirects = [x for x in redirects if x not in category_pages]
-    logger.info(f"len of listo: {len(missing_articles)}")
+    logger.info(f"len of list: {len(missing_articles)}")
 
     report_text = build_report_text(missing_articles, missing_redirects)
     logger.info(report_text)

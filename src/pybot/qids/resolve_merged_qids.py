@@ -5,10 +5,10 @@ database to replace old QIDs with their current targets, fixes the
 {{#unlinkedwikibase}} tags on affected MDWiki pages, and adds any missing
 pages from MDWiki into the QID tracking tables.
 
-python3 c9/pwb.py td_core/td_other_qids/fix_qids all
-python3 c9/pwb.py td_core/td_other_qids/fix_qids -others
-python3 c9/pwb.py td_core/td_other_qids/fix_qids td
-python3 c9/pwb.py td_core/td_other_qids/fix_qids redirects
+python3 c9/pwb.py td_core/td_other_qids/resolve_merged_qids all
+python3 c9/pwb.py td_core/td_other_qids/resolve_merged_qids -others
+python3 c9/pwb.py td_core/td_other_qids/resolve_merged_qids td
+python3 c9/pwb.py td_core/td_other_qids/resolve_merged_qids redirects
 
 USED IN mdwiki-jobs.yaml
 """
@@ -17,7 +17,7 @@ import logging
 import sys
 
 from db.mdapi_sql.services import sql_qids, sql_qids_others
-from mdw.unlinked_wb.bot import work_un
+from wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
 from md_core_helps.apis import cat_cach, wikidataapi
 from md_core_helps.bots.check_title import valid_title
 

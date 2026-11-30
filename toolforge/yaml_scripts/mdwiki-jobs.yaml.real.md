@@ -4,7 +4,7 @@
 
 -   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/p11143_bot/bot all add addq
 
--   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/unlinked_wb/bot
+-   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/unlinked_wikibase/bot
 
 -   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/updates/io
 -   [ ] $HOME/local/bin/python3 c9/pwb.py md_core/updates/listo
@@ -19,9 +19,9 @@
 -   [x] $HOME/local/bin/python3 c9/pwb.py td_core/copy_data/by_qid/sitelinks
 -   [x] $HOME/local/bin/python3 c9/pwb.py td_core/copy_data/by_title/all_articles
 
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_work/check_titles
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_work/days_7
--   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_work/get_red
+-   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/check_translated_targets
+-   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/days_7
+-   [x] $HOME/local/bin/python3 c9/pwb.py td_core/db_maintenance/get_red
 
 -   [x] $HOME/local/bin/python3 c9/pwb.py td_core/fix_user_pages/bot
 

@@ -5,7 +5,7 @@
 import logging
 
 from db.mdapi_sql.services import sql_for_mdwiki
-from td_core.db_work.check_titles_helps import users_infos, wikipage
+from db_maintenance.check_titles_helps import users_infos, wikipage
 
 logger = logging.getLogger(__name__)
 

@@ -8,7 +8,7 @@ newer pages and providing import-history links for each.
 إيجاد الصفحات القديمة
 تحديث صفحة User:Mr. Ibrahem/pages
 
-python3 c9/pwb.py md_core/updates/io
+python3 c9/pwb.py md_core/updates/new_pages_import_history
 
 USED IN mdwiki-jobs.yaml
 """

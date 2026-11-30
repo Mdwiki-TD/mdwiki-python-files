@@ -6,8 +6,8 @@ sharing the same P11143 value.
 
 Usage:
 
-python c9/pwb.py mdw/p11143_bot/bot -others
-python c9/pwb.py mdw/p11143_bot/bot -td
+python c9/pwb.py pybot/wikidata_sync/p11143/sync_p11143.py -others
+python c9/pwb.py pybot/wikidata_sync/p11143/sync_p11143.py -td
 
 USED IN mdwiki-jobs.yaml
 """

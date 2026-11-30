@@ -24,9 +24,15 @@ src/
 │   │   │
 │   │   └── __init__.py
 │   │
+│   ├── db_maintenance/
+│   │   ├── __init__.py
+│   │   ├── check_titles_helps.py
+│   │   ├── check_translated_targets.py
+│   │   ├── purge_stale_entries.py
+│   │   └── resolve_db_redirects.py
+│   │
 │   ├── fix_user_pages/
 │   │   ├── __init__.py
-│   │   ├── bot.py
 │   │   ├── del_records.py
 │   │   ├── fix_it_db.py
 │   │   ├── fix_it_db_new.py
@@ -55,9 +61,7 @@ src/
 │   │   │
 │   │   ├── updates/
 │   │   │   ├── __init__.py
-│   │   │   ├── c2023.py
-│   │   │   ├── io.py
-│   │   │   └── listo.py
+│   │   │   └── c2023.py
 │   │   │
 │   │   └── __init__.py
 │   │
@@ -100,14 +104,10 @@ src/
 │   │   │
 │   │   ├── p11143_bot/
 │   │   │   ├── __init__.py
-│   │   │   ├── bot.py
 │   │   │   ├── filter_helps.py
 │   │   │   └── wd_helps.py
 │   │   │
-│   │   ├── unlinked_wb/
-│   │   │   ├── __init__.py
-│   │   │   ├── bot.py
-│   │   │   └── hlps.py
+│   │   ├── unlinked_wikibase/
 │   │   │
 │   │   └── __init__.py
 │   │
@@ -168,14 +168,18 @@ src/
 │   │   ├── config.py
 │   │   └── page.py
 │   │
+│   ├── qids/
+│   │   ├── __init__.py
+│   │   ├── build_qid_tables.py
+│   │   ├── find_missing_qids.py
+│   │   └── resolve_merged_qids.py
+│   │
+│   ├── reports/
+│   │   ├── __init__.py
+│   │   ├── missing_rtt_category.py
+│   │   └── new_pages_import_history.py
+│   │
 │   ├── td_core/
-│   │   │
-│   │   ├── db_work/
-│   │   │   ├── __init__.py
-│   │   │   ├── check_titles.py
-│   │   │   ├── check_titles_helps.py
-│   │   │   ├── days_7.py
-│   │   │   └── get_red.py
 │   │   │
 │   │   ├── mdcount/
 │   │   │   │
@@ -192,20 +196,34 @@ src/
 │   │   │   ├── __init__.py
 │   │   │   ├── cashwd.py
 │   │   │   ├── create_qids.py
-│   │   │   ├── find_mt.py
-│   │   │   └── find_qids.py
+│   │   │   └── find_mt.py
 │   │   │
 │   │   ├── td_other_qids/
 │   │   │   ├── __init__.py
 │   │   │   ├── all_pages.json
-│   │   │   ├── fix_qids.py
-│   │   │   ├── make_list.py
 │   │   │   └── qids_help.py
 │   │   │
 │   │   ├── __init__.py
 │   │   └── td_dirs.py
 │   │
-│   └── __init__.py
+│   ├── translations/
+│   │   ├── __init__.py
+│   │   └── link_published_user_pages.py
+│   │
+│   ├── wikidata_sync/
+│   │   │
+│   │   ├── p11143/
+│   │   │   ├── __init__.py
+│   │   │   └── sync_p11143.py
+│   │   │
+│   │   ├── unlinked_wikibase/
+│   │   │   ├── __init__.py
+│   │   │   └── add_unlinked_tags.py
+│   │   │
+│   │   └── __init__.py
+│   │
+│   ├── __init__.py
+│   └── README.md
 │
 └── __init__.py
 

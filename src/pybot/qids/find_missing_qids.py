@@ -9,7 +9,7 @@ database.
 إيجاد معرف ويكيداتا للعناصر بدون معرف
 
 Usage:
-python3 c9/pwb.py td_core/mdpages/find_qids
+python3 c9/pwb.py td_core/mdpages/find_missing_qids
 
 USED IN mdwiki-jobs.yaml
 """
@@ -18,7 +18,7 @@ import logging
 import sys
 
 from db.mdapi_sql.services import sql_qids
-from mdw.unlinked_wb.bot import work_un
+from wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
 from md_core_helps.apis import wiki_api
 from md_core_helps.bots.check_title import valid_title
 from td_core.mdpages.create_qids import create_qids

@@ -62,7 +62,7 @@ src/db/tools/
 -   `td_core/mdpyget/` (4)
 -   `td_core/after_translate/` (4)
 -   `td_core/copy_data/` (8)
--   `td_core/db_work/` (2)
+-   `td_core/db_maintenance/` (2)
 -   `td_core/mdcount/` (3)
 -   `td_core/mdpages/` (4)
 -   `td_core/td_other_qids/` (2)
@@ -169,8 +169,8 @@ from db.tools.services.wikidata.qid_others_service import get_title_to_qid, add_
 | `td_core/copy_data/copy_enwiki_pageviews.py`       | `mdwiki_sql` → ORM / `enwiki_pageview_service`                                                     |
 | `td_core/copy_data/by_title/all_articles.py`       | `get_db_category_members()` + `mdwiki_sql` → `category_member_service`                             |
 | `td_core/copy_data/by_qid/sitelinks.py`            | `sql_qids.get_all_qids()` + `sql_qids_others.get_others_qids()` → `qid_service.get_title_to_qid()` |
-| `td_core/db_work/days_7.py`                        | `mdwiki_sql` → ORM                                                                                 |
-| `td_core/db_work/check_titles.py`                  | `mdwiki_sql` → ORM                                                                                 |
+| `td_core/db_maintenance/days_7.py`                        | `mdwiki_sql` → ORM                                                                                 |
+| `td_core/db_maintenance/check_translated_targets.py`                  | `mdwiki_sql` → ORM                                                                                 |
 | `td_core/mdcount/countrefs_and_words.py`           | `select_md_sql` + `get_db_category_members` → `category_member_service`                            |
 | `td_core/mdcount/words.py`                         | `select_md_sql` → ORM                                                                              |
 | `td_core/mdcount/countref.py`                      | `select_md_sql` → ORM                                                                              |
@@ -183,7 +183,7 @@ from db.tools.services.wikidata.qid_others_service import get_title_to_qid, add_
 | `td_core/wd_works/recheck.py`                      | `sql_qids.*` → `qid_service.*`                                                                     |
 | `md_core/mdpy/orred.py`                            | `mdwiki_sql` → ORM                                                                                 |
 | `md_core/mdpy/others/copy_qids.py`                 | `sql_qids.*` → `qid_service.*`                                                                     |
-| `md_core/unlinked_wb/hlps.py`                      | `sql_qids.*` + `sql_qids_others.*` → `qid_service.*` + `qid_others_service.*`                      |
+| `md_core/unlinked_wikibase/hlps.py`                      | `sql_qids.*` + `sql_qids_others.*` → `qid_service.*` + `qid_others_service.*`                      |
 | `md_core/p11143_bot/bot.py`                        | `sql_qids.*` + `sql_qids_others.*` → `qid_service.*` + `qid_others_service.*`                      |
 | `md_core_helps/apis/cat_cach.py`                   | `mdwiki_sql` → ORM                                                                                 |
 | `md_core_helps/bots/en_to_md.py`                   | `sql_qids.*` → `qid_service.*`                                                                     |
