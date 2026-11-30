@@ -4,7 +4,7 @@ import re
 
 from ..helps import print_s
 from .es_months import es_months_tab
-from .wprefs_api import get_revisions
+from ..wprefs_api import get_revisions
 
 n = 0
 m_keys = {}

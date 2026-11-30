@@ -46,7 +46,7 @@ exclude = '''
       | \.venv
       | _build
       | buck-out
-      | src11
+      | src1
       | build
       | dist
       | typings
@@ -76,7 +76,7 @@ ensure_newline_before_comments = true
 skip = [
     ".env",
     "env",
-    "src11",
+    "src1",
     ".venv",
     "venv",
     "build",
@@ -97,7 +97,7 @@ exclude = [
     "**/.git/**",
     "**/.git-rewrite/**",
     "**/.hg/**",
-    "**/src11/**",
+    "**/src1/**",
     "**/.svn/**",
 
     # Editors & IDEs
@@ -239,7 +239,7 @@ exclude = [
     "**/.git/**",
     "**/.git-rewrite/**",
     "**/.hg/**",
-    "**/src11/**",
+    "**/src1/**",
     "**/.svn/**",
 
     # Editors & IDEs
@@ -292,7 +292,7 @@ ignore = [
     "**/.git/**",
     "**/.git-rewrite/**",
     "**/.hg/**",
-    "**/src11/**",
+    "**/src1/**",
     "**/.svn/**",
 
     # Editors & IDEs
