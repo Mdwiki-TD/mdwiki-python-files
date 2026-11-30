@@ -5,7 +5,7 @@ import logging
 import time
 from typing import Any
 
-from src.pybot.db.mdapi_sql.sql_td_bot import tf_sql_connect_dict, tf_sql_connect_update
+from ..sql_td_bot import tf_sql_connect_dict, tf_sql_connect_update
 
 logger = logging.getLogger(__name__)
 

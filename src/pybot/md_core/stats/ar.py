@@ -6,7 +6,7 @@ from md_core.stats.ar import get_ar_results
 
 from datetime import datetime
 
-from src.pybot.db import WikiReplicaDB
+from ...db import WikiReplicaDB
 
 last_year = datetime.now().year - 1
 

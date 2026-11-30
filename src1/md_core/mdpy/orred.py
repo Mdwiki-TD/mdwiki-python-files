@@ -70,18 +70,13 @@ def start() -> None:
 
     mdtitle_exists, c_not_exists = check_all(list(targets_exists.values()))
 
-    logger.info(
-        f"check targets({len(targets_to_titles)}) exists:{len(pages):,} not_exists:{len(p_not_exists):,}"
-    )
+    logger.info(f"check targets({len(targets_to_titles)}) exists:{len(pages):,} not_exists:{len(p_not_exists):,}")
 
-    logger.info(
-        f"check mdwikis({len(targets_exists)}) exists:{len(mdtitle_exists):,} not_exists:{len(c_not_exists):,}"
-    )
+    logger.info(f"check mdwikis({len(targets_exists)}) exists:{len(mdtitle_exists):,} not_exists:{len(c_not_exists):,}")
 
     to_work = {x: v for x, v in targets_exists.items() if v in c_not_exists}
 
     for n, (target, mdtitle) in enumerate(to_work.items(), start=1):
-
         logger.info(f"----------\n*p{n}/{len(to_work)} >{target=}, {mdtitle=}.")
 
         create_redirect(target, mdtitle)

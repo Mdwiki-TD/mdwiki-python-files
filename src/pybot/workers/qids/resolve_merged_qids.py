@@ -16,10 +16,10 @@ USED IN mdwiki-jobs.yaml
 import logging
 import sys
 
-from src.pybot.db.mdapi_sql.services import sql_qids, sql_qids_others
-from src.pybot.md_core_helps.apis import cat_cach, wikidataapi
-from src.pybot.md_core_helps.bots.check_title import valid_title
-from src.pybot.workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
+from ...db.mdapi_sql.services import sql_qids, sql_qids_others
+from ...md_core_helps.apis import cat_cach, wikidataapi
+from ...md_core_helps.bots.check_title import valid_title
+from ...workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
 
 logger = logging.getLogger(__name__)
 

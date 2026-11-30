@@ -11,6 +11,7 @@ import logging
 
 from copy_to_en.bots import text_changes  # text = text_changes.work(text)
 from copy_to_en.bots.ref import fix_ref  # text = fix_ref(first, alltext)
+
 from src.pybot.md_core_helps.apis import cat_cach, mdwiki_api_call
 from src.pybot.mdwiki_api.wiki_page import MainPage
 
@@ -24,7 +25,7 @@ def main():
     for n, x in enumerate(all_pages):
         logger.info(f"{n}/{len(all_pages)} : {x}")
 
-        alltext = mdwiki_api_call.GetPageText(x)
+        alltext = mdwiki_api_call.getpagetext(x)
 
         if not alltext:
             logger.info("no text: " + x)

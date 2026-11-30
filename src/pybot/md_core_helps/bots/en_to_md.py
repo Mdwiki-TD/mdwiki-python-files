@@ -17,7 +17,7 @@ Prostate abscess
 import json
 import logging
 
-from src.pybot.td_core.td_dirs import paths
+from ...td_core.td_dirs import paths
 
 logger = logging.getLogger(__name__)
 

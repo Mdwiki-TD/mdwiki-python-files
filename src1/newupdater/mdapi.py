@@ -142,7 +142,6 @@ def get_revisions(title, lang=""):
     revisions = []
 
     while rvcontinue != "":
-
         if rvcontinue != "x":
             params["rvcontinue"] = rvcontinue
 
@@ -162,7 +161,7 @@ def get_revisions(title, lang=""):
     return revisions
 
 
-def GetPageText(title, lang="", print_text=True):
+def getpagetext(title, lang="", print_text=True):
 
     params = {
         "action": "parse",

@@ -51,7 +51,6 @@ def add_param_named(text, title):
     for temp in parsed.templates:
         name = str(temp.normal_name()).strip().lower().replace("_", " ")
         if name in target_infoboxs:
-
             if temp.has_arg(param):
                 value = temp.get_arg(param).value
                 logger.info(f"page {title} already had temp {name} with (|{param}={value}). ")

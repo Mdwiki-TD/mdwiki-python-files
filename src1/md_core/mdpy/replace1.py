@@ -11,7 +11,6 @@ from src.pybot.mdwiki_api.mdwiki_page import MainPage, NewApi
 logger = logging.getLogger(__name__)
 
 
-
 if os.getenv("HOME"):
     dir2 = os.environ["HOME"] + "/public_html"
 else:
@@ -68,13 +67,10 @@ def work(title, find_str, replace_str, nn) -> None:
     line = '"%s":%d,\n' % (title.replace('"', '\\"'), 0)
 
     if save_page:
-
         newrevid = page.get_newrevid()
 
         if newrevid not in [revid, ""]:
-
             line = '"%s":%d,\n' % (title.replace('"', '\\"'), newrevid)
-
 
     with open(file_name[1], "a", encoding="utf-8") as file:
         file.write(line)
@@ -133,7 +129,6 @@ def main() -> None:
     open(file_name[2], "w", encoding="utf-8").write(line)
 
     for _, page in enumerate(titles, start=1):
-
         if numbers["done"] >= numbers[1]:
             break
 

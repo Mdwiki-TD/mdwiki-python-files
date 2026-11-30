@@ -4,15 +4,15 @@ Usage:
 
 python3 c9/pwb.py td_core/mdpages/create_qids
 
-from src.pybot.td_core.mdpages.create_qids import create_qids
+from ...td_core.mdpages.create_qids import create_qids
 
 """
 
 import logging
 
-from src.pybot.db.mdapi_sql.services import sql_qids
-from src.pybot.md_core_helps.apis import wikidataapi
-from src.pybot.workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import add_un_linked_wb
+from ...db.mdapi_sql.services import sql_qids
+from ...md_core_helps.apis import wikidataapi
+from ...workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import add_un_linked_wb
 
 logger = logging.getLogger(__name__)
 

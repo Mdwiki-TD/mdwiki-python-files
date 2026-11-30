@@ -2,7 +2,6 @@
 from .bots.old_params import rename_params
 """
 
-
 import wikitextparser as wtp
 
 from ..helps import echo_debug
@@ -33,7 +32,6 @@ def rename_params(temptext):
     _temps_ = []
 
     for temp in temps:
-
         name = temp.normal_name()
 
         if str(name).lower() in temps_okay:

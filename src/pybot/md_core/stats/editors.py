@@ -15,8 +15,8 @@ from pathlib import Path
 import tqdm
 from pymysql.converters import escape_string
 
-from src.pybot.db import WikiReplicaDB
-from src.pybot.md_core.stats.ar import get_ar_results
+from ...db import WikiReplicaDB
+from ...md_core.stats.ar import get_ar_results
 
 logger = logging.getLogger(__name__)
 

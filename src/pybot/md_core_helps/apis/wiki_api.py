@@ -1,12 +1,12 @@
 #!/usr/bin/python3
 """
 
-from src.pybot.md_core_helps.apis import wiki_api
+from ...md_core_helps.apis import wiki_api
 # wiki_api.submit_api( params, site="en", returnjson = False )
 
 """
 
-from src.pybot.mdwiki_api.wiki_page import newapi
+from ...mdwiki_api.wiki_page import newapi
 
 api_news = {}
 

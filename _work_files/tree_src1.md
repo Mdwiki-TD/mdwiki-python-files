@@ -323,7 +323,7 @@ src1/
 │   │   │   ├── expend.py
 │   │   │   ├── expend_new.py
 │   │   │   ├── old_params.py
-│   │   │   └── Remove.py
+│   │   │   └── remove_it.py
 │   │   │
 │   │   ├── lists/
 │   │   │   ├── __init__.py
@@ -336,7 +336,7 @@ src1/
 │   │   ├── chembox.py
 │   │   ├── drugbox.py
 │   │   ├── helps.py
-│   │   ├── MedWorkNew.py
+│   │   ├── med_work_new.py
 │   │   ├── mv_section.py
 │   │   └── resources_new.py
 │   │

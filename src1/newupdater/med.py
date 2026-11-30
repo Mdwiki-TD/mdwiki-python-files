@@ -10,7 +10,7 @@ if home_dir := os.getenv("HOME") or "I:/MD_TOOLS/MDWIKI_MAIN_REPO":
     sys.path.append(home_dir + "/pybot")
     sys.path.append(home_dir + "/openssl/bin")
 
-from mdapi import GetPageText, page_put, print_s
+from mdapi import getpagetext, page_put, print_s
 from new_updater import ec_de_code, work_on_text
 
 public_html_dir = home_dir + "/public_html"
@@ -19,7 +19,7 @@ public_html_dir = home_dir + "/public_html"
 def get_new_text(title):
 
     # if not text:
-    text = GetPageText(title)
+    text = getpagetext(title)
 
     newtext = text
 

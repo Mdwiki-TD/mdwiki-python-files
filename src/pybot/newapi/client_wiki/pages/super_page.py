@@ -8,11 +8,9 @@ from typing import Any
 
 import wikitextparser as wtp
 
-from src.pybot.newapi.client_wiki.api_utils import change_codes
-
 from ...api_client import WikiLoginClient
 from ...config import main_settings
-from ..api_utils import txtlib
+from ..api_utils import change_codes, txtlib
 from ..api_utils.ask_bot import AskBot
 from ..api_utils.bot_edit import is_page_editable
 from ..api_utils.handel_errors import HandleErrors

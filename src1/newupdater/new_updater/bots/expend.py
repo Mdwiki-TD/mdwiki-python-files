@@ -14,12 +14,10 @@ def expend_infoboxs_and_fix(new_text):
     echo_debug("expend_infoboxs_and_fix")
 
     for template in parseds.templates:
-
         if template:
             name = str(template.normal_name()).strip()
 
             if name.lower() in IMC_params:
-
                 _params = list(IMC_params[name.lower()])
 
                 dups = dup_params.get(name.lower(), {})

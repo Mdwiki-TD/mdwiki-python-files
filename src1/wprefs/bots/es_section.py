@@ -1,11 +1,10 @@
-"""
-"""
+""" """
 
 import re
 
-from pybot.wprefs.wprefs_api import get_revisions
-from wprefs.bots.es_months import es_months_tab
-from wprefs.helps import print_s
+from ..helps import print_s
+from .es_months import es_months_tab
+from .wprefs_api import get_revisions
 
 n = 0
 m_keys = {}

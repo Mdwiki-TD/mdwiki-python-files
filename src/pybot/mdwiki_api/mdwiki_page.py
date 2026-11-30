@@ -9,7 +9,7 @@ import sys
 if "mwclient" not in sys.argv:
     sys.argv.append("nomwclient")
 
-from src.pybot.newapi import AllAPIS
+from ..newapi import AllAPIS
 
 my_username = os.getenv("WIKIPEDIA_HIMO_USERNAME") or ""
 mdwiki_pass = os.getenv("MDWIKI_HIMO_PASSWORD") or ""

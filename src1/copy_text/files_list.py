@@ -39,7 +39,6 @@ def cats_pages():
     cats = dict(sorted(cats.items(), key=lambda x: x[0] == "RTT"))
 
     for cat, depth in cats.items():
-
         ca = cat_depth(cat, depth=depth, ns="all", print_s=False)
 
         ca_list = [x for x in ca if x not in all_pages]

@@ -3,7 +3,7 @@
 
 import logging
 
-from src.pybot.mdwiki_api.wiki_page import mainpage, newapi
+from .mdwiki_api.wiki_page import mainpage, newapi
 
 logger = logging.getLogger(__name__)
 

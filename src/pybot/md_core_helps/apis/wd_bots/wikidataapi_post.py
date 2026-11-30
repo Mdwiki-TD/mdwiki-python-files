@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from src.pybot.md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
+from ...md_core_helps.apis.wd_bots.wikidataapi_post import log_to_wiki, post_it
 
 """
 
@@ -12,7 +12,7 @@ from urllib.parse import urlencode
 
 import requests
 
-from src.pybot.md_core_helps.apis.user_accounts import password, username
+from ..user_accounts import password, username
 
 logger = logging.getLogger(__name__)
 

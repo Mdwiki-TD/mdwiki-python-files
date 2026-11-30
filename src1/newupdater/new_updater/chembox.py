@@ -7,7 +7,7 @@ from .helps import echo_debug
 from .lists.chem_params import rename_chem_params
 
 
-class fix_Chembox:
+class FixChembox:
     def __init__(self, text):
         self.text = text
         self.new_text = text
@@ -18,7 +18,7 @@ class fix_Chembox:
 
     def run(self):
 
-        echo_debug("fix_Chembox: run")
+        echo_debug("FixChembox: run")
 
         self.get_params()
 
@@ -38,7 +38,6 @@ class fix_Chembox:
         parsed = wtp.parse(self.text)
 
         for template in parsed.templates:
-
             if not template:
                 continue
 
@@ -78,12 +77,10 @@ class fix_Chembox:
     def new_temp(self):
 
         for p, value in self.all_params.items():
-
             p = rename_chem_params.get(p, "") if rename_chem_params.get(p, "") != "" else p
 
             p_v = f"\n| {p}= {value}"
 
             self.newchembox += p_v
-
 
         self.newchembox += "\n}}"

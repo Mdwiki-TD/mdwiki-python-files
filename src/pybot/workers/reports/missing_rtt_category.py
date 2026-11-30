@@ -19,8 +19,8 @@ USED IN mdwiki-jobs.yaml
 import logging
 import re
 
-from src.pybot.md_core_helps.apis import mdwiki_api_call
-from src.pybot.mdwiki_api.mdwiki_page import CatDepth
+from ...md_core_helps.apis import mdwiki_api_call
+from ...mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 

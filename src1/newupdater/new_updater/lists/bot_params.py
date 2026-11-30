@@ -1,4 +1,3 @@
-
 params_placeholders = {
     "uses": "<!-- primary uses -->",
     "side_effects": "<!-- common side effects and notable side effects -->",
@@ -353,4 +352,3 @@ all_params["chemical"] = all_formola_params + [
 ]
 
 all_params["last"] = []
-

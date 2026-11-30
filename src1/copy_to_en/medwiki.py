@@ -19,11 +19,11 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import requests
-
 from copy_to_en.bots import alltext_changes  # text = alltext_changes.do_alltext_changes(text)
 from copy_to_en.bots import text_changes  # text = text_changes.work(text)
 from copy_to_en.bots.ref import fix_ref  # text = fix_ref(first, alltext)
 from copy_to_en.tf_page import get_md
+
 from src.pybot.db.mdapi_sql import sql_for_mdwiki
 from src.pybot.md_core_helps.apis import cat_cach, mdwiki_api_call
 
@@ -93,7 +93,6 @@ def get_cats(alltext):
     cats = []
 
     for category in mdwiki_cats:
-
         mat = re.search(rf"\[\[Category:{category}(\]\]|\|)", alltext, re.IGNORECASE)
 
         if mat:
@@ -159,7 +158,7 @@ def get_text(x):
     """Retrieve and process text from a specified page.
 
     This function fetches the text content of a page using the
-    `mdwiki_api.GetPageText` method. It processes the retrieved text to
+    `mdwiki_api.getpagetext` method. It processes the retrieved text to
     extract and format specific information, including handling unlinked
     Wikibase IDs and adjusting the infobox formatting. The function also
     ensures that references are properly formatted and included in the
@@ -284,7 +283,6 @@ def start(all_pages):
     Returns:
         None: This function does not return a value.
     """
-
 
     if "slash" in sys.argv:
         all_pages = [x for x in all_pages if x.find("/") != -1]

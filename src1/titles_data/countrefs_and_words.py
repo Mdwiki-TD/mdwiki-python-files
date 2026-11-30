@@ -16,8 +16,9 @@ from typing import Any
 
 import tqdm
 import wikitextparser as wtp
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 from api_services import WikiSiteClient
+
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 from src.pybot.td_core.mdcount.bots.wtp_refs import WtpRefs
 
 logger = logging.getLogger(__name__)

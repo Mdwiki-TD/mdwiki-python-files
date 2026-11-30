@@ -9,6 +9,7 @@ import sys
 from urllib.parse import urlencode
 
 import requests
+
 from src.pybot.md_core_helps.one_time.priorviews.bots import helps
 
 logger = logging.getLogger(__name__)
@@ -24,7 +25,6 @@ from src.pybot.md_core_helps.one_time.priorviews.bots import get_translator
 # v_comm = helps.isv(comment)
 # _views = helps.views_url(title, lang, view)
 # helps.is_ip(user)
-
 
 
 class FindTranslator:
@@ -70,7 +70,6 @@ class FindTranslator:
         rvcontinue = "x"
 
         while rvcontinue != "":
-
             if rvcontinue != "x":
                 params["rvcontinue"] = rvcontinue
 
@@ -108,10 +107,7 @@ def get_au(title, lang):
     return auu
 
 
-
 if __name__ == "__main__":
-
     t = get_au("نكاف", "ar")
     logger.info(f"au: {t}")
     sys.exit()
-

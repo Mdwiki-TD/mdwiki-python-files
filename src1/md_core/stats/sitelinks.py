@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 
 from md_core.stats.qids import qids_list
+
 from src.pybot.md_core_helps.apis import wikidataapi
 
 logger = logging.getLogger(__name__)

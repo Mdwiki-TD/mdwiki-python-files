@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """
-from src.pybot.td_core.td_dirs import paths
+from ...td_core.td_dirs import paths
 paths.json_files.medwiki_to_enwiki
 """
 

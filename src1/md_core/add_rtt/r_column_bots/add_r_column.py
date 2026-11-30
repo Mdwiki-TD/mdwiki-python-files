@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """
 
-from md_core.add_rtt.r_column_bots.add_r_column import add_header_R, header_has_R
+from md_core.add_rtt.r_column_bots.add_r_column import add_header_r, header_has_r
 
 
 """
@@ -13,7 +13,7 @@ import wikitextparser as wtp
 logger = logging.getLogger(__name__)
 
 
-def header_has_R(text, table=False):
+def header_has_r(text, table=False):
 
     if not table:
         parsed = wtp.parse(text)
@@ -31,7 +31,7 @@ def header_has_R(text, table=False):
     return False
 
 
-def add_header_R(text, table=False):
+def add_header_r(text, table=False):
 
     if not table:
         parsed = wtp.parse(text)
@@ -40,7 +40,7 @@ def add_header_R(text, table=False):
     # for table in parsed.tables:
 
     # Check if R column already exists
-    if header_has_R(text, table):
+    if header_has_r(text, table):
         logger.info("R column already exists in table header")
         return table.string
 
@@ -48,7 +48,6 @@ def add_header_R(text, table=False):
 
     # add R to header in 2nd column
     for x in table.cells():
-
         if x[0].is_header:
             x[0].value = x[0].value + "\n! R"
         else:

@@ -2,7 +2,6 @@
 !
 """
 
-
 import re
 
 import wikitextparser as wtp
@@ -10,7 +9,6 @@ import wikitextparser as wtp
 from .bots.Remove import portal_remove, remove_cite_web
 from .helps import echo_debug
 from .lists.identifier_params import identifiers_params
-
 
 page_identifier_params = {}
 
@@ -121,7 +119,6 @@ def move_resources(text, title, lkj=_lkj_, lkj2=_lkj2_):
 
     for param in identifiers_params:
         if infobox_temp.has_arg(param):
-
             value = infobox_temp.get_arg(param).value
 
             fa = re.search(lkj2, value)
@@ -143,7 +140,6 @@ def move_resources(text, title, lkj=_lkj_, lkj2=_lkj2_):
     infobox_new = re.sub(r"<!--\s*Identifiers\s*-->", "", infobox_new, flags=re.IGNORECASE)
     # ---<!--Identifiers-->
     if new_text.find(infobox_old) != -1:
-
         infobox_new = re.sub(r"\n\s*\n\s*[\n\s]+", "\n\n", infobox_new, flags=re.DOTALL | re.MULTILINE)
 
         new_text = new_text.replace(infobox_old, infobox_new)
@@ -152,9 +148,13 @@ def move_resources(text, title, lkj=_lkj_, lkj2=_lkj2_):
 
     line = ""
 
-    if resources_temp:
+    resources_get_nlm = None
 
+    if resources_temp:
         resources_old = resources_temp.string
+
+        _arg = resources_temp.get_arg("NLM")
+        resources_get_nlm = _arg.value if _arg else None
 
         echo_debug("move_resources", f"resources_temp = {resources_temp}")
 
@@ -166,7 +166,6 @@ def move_resources(text, title, lkj=_lkj_, lkj2=_lkj2_):
             value = value.strip()
 
             if resources_temp.has_arg(param):
-
                 echo_debug("move_resources", f"resources_temp.has_arg({param}) = {resources_temp.has_arg(param)}")
 
                 old_value = resources_temp.get_arg(param).value
@@ -189,13 +188,8 @@ def move_resources(text, title, lkj=_lkj_, lkj2=_lkj2_):
         # نقل المعرفات لأسفل
         new_text, line = add_resources(new_text, drug_resources)
 
-    resources_get_NLM = False
-
-    if "NLM" in resources_params:
-        resources_get_NLM = resources_params["NLM"]
-
     # إزالة استشهاد خاطىء
-    new_text = remove_cite_web(new_text, resources_get_NLM, line, title)
+    new_text = remove_cite_web(new_text, resources_get_nlm, line, title)
 
     # إزالة شريط البوابات
     new_text = portal_remove(new_text)

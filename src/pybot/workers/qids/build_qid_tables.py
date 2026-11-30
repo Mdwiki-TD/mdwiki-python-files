@@ -17,13 +17,13 @@ USED IN mdwiki-jobs.yaml
 import logging
 import sys
 
-from src.pybot.db.mdapi_sql.services import sql_qids, sql_qids_others
-from src.pybot.td_core.td_other_qids.qids_help import (
+from ...db.mdapi_sql.services import sql_qids, sql_qids_others
+from ...td_core.td_other_qids.qids_help import (
     check_qids,
     get_o_qids_new,
     get_pages_to_work,
 )
-from src.pybot.workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
+from ...workers.wikidata_sync.unlinked_wikibase.add_unlinked_tags import work_un
 
 logger = logging.getLogger(__name__)
 

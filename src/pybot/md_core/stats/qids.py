@@ -9,7 +9,7 @@ import logging
 import os
 from pathlib import Path
 
-from src.pybot.db import WikiReplicaDB
+from ...db import WikiReplicaDB
 
 logger = logging.getLogger(__name__)
 

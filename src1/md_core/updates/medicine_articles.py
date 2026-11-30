@@ -8,6 +8,7 @@ import datetime
 from typing import Any
 
 from db import WikiReplicaDB
+
 from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
 
 

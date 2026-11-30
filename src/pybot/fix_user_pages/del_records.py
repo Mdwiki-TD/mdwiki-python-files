@@ -17,7 +17,7 @@ python3 c9/pwb.py td_core/fix_user_pages/del
 
 import logging
 
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
+from ..db.mdapi_sql.services import sql_for_mdwiki
 
 logger = logging.getLogger(__name__)
 

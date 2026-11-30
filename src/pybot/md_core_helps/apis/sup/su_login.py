@@ -1,5 +1,5 @@
 """
-from src.pybot.md_core_helps.apis.sup.su_login import get_mwclient_site
+from ...md_core_helps.apis.sup.su_login import get_mwclient_site
 """
 
 import logging
@@ -12,7 +12,7 @@ import mwclient.errors
 import requests
 from mwclient.client import Site
 
-from src.pybot.md_core_helps.apis.sup.cookies_bot import get_file_name
+from .cookies_bot import get_file_name
 
 logger = logging.getLogger(__name__)
 

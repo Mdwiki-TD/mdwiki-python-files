@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from src.pybot.newapi.client_wiki.api_utils import AskBot, HandleErrors, change_codes, is_page_editable
-
 from .api_client.client import WikiLoginClient
 from .client_wiki.all_apis import AllAPIS
 from .client_wiki.api_utils import (
+    AskBot,
+    HandleErrors,
+    change_codes,
+    is_page_editable,
     txtlib,
 )
 from .client_wiki.pages import MainPage

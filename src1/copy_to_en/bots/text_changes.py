@@ -9,7 +9,6 @@ import logging
 import re
 
 import wikitextparser as wtp
-
 from copy_to_en.bots.fix_refs_names import fix_ref_names
 
 logger = logging.getLogger(__name__)
@@ -84,10 +83,8 @@ def del_temps(text):
         str: The modified text with specified templates and functions removed.
     """
 
-
     parsed = wtp.parse(text)
     for temp in parsed.templates:
-
         name = str(temp.normal_name()).strip().lower().replace("_", " ")
         if name in temps_to_delete:
             text = text.replace(temp.string.strip(), "")
@@ -233,4 +230,3 @@ Netilmicin was patented in 1973 and approved for medical use in 1981.<ref name=F
 """
 
     newtext = work(tet)
-

@@ -6,17 +6,16 @@ python3 c9/pwb.py priorviews/find/find_creator -lang:ar
 """
 
 import json
-
-
 import logging
 import os
 import sys
 from pathlib import Path
 
 from db import WikiReplicaDB
+from pymysql.converters import escape_string
+
 from src.pybot.md_core_helps.one_time.priorviews.bots import helps
 from src.pybot.md_core_helps.one_time.priorviews.lists.links_by_section import links_by_lang
-from pymysql.converters import escape_string
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +51,6 @@ def get_creator(links, lang) -> None:
         if not i or i == empty:
             return True
         return False
-
 
     if "new" in sys.argv:
         # links = [ x for x in links if not x in CreatorsData[lang] or CreatorsData[lang][x] == '']
@@ -104,7 +102,6 @@ def get_creator(links, lang) -> None:
             if added % 50 == 0:
                 log_data()
 
-
         if "testt" in sys.argv:
             logger.info(result)
             break
@@ -122,17 +119,13 @@ def start() -> None:
     n = 0
 
     for lang in langkeys:
-
         links = links_by_lang[lang]
 
         n += 1
 
         get_creator(links, lang)
 
-
     log_data()
-
-
 
 
 if __name__ == "__main__":

@@ -59,7 +59,6 @@ def work(title, num: int, length: int, from_title: str = "") -> None:
     logger.info(f"imported {done} revisions")
 
     if done > 0:
-
         save_page = page.save(newtext=text, summary="", nocreate=1)
 
         if save_page is not True:
@@ -145,7 +144,6 @@ def main() -> None:
         # python imp.py -file:mdwiki/list.txt
         # python3 imp.py -file:mdwiki/list.txt
         if arg == "-file":
-
             # if value == 'redirectlist.txt' :
 
             with open(value, "r", encoding="utf8") as file:
@@ -161,13 +159,11 @@ def main() -> None:
             for x in ccc:
                 pages.append(x)
 
-
     start_done = starts
     okay = True
 
     if starts == "all":
         while okay:
-
             if starts == start_done:
                 okay = False
 
@@ -186,7 +182,6 @@ def main() -> None:
         for num, page in enumerate(listen, start=1):
             work(page, num, len(listen))
 
-
     lista = []
 
     if newpages != "":
@@ -201,7 +196,6 @@ def main() -> None:
 
     if starts == "all":
         while okay:
-
             if starts == start_done:
                 okay = False
 
@@ -217,7 +211,6 @@ def main() -> None:
     elif starts != "":
         # while start_done != starts :
         while okay:
-
             if starts == start_done:
                 okay = False
 

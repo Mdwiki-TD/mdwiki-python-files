@@ -10,7 +10,7 @@ from urllib.error import HTTPError, URLError
 
 from SPARQLWrapper import JSON, SPARQLWrapper
 
-from src.pybot.md_core_helps.apis import wikidataapi
+from ..md_core_helps.apis import wikidataapi
 
 logger = logging.getLogger(__name__)
 

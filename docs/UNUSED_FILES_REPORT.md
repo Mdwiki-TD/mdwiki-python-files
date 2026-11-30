@@ -306,7 +306,7 @@ The whole subtree is unreachable. Naming convention (`one_time`) suggests these 
 | `src/newupdater/med.py`                                 | —                                               |
 | `src/newupdater/medask.py`                              | —                                               |
 | `src/newupdater/new_updater/__init__.py`                | —                                               |
-| `src/newupdater/new_updater/MedWorkNew.py`              | —                                               |
+| `src/newupdater/new_updater/med_work_new.py`              | —                                               |
 | `src/newupdater/new_updater/chembox.py`                 | —                                               |
 | `src/newupdater/new_updater/drugbox.py`                 | —                                               |
 | `src/newupdater/new_updater/helps.py`                   | —                                               |

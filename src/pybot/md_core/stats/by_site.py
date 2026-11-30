@@ -13,8 +13,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from src.pybot.md_core.stats.editors import get_editors, validate_ip
-from src.pybot.mdwiki_api.mdwiki_page import md_MainPage
+from ...md_core.stats.editors import get_editors, validate_ip
+from ...mdwiki_api.mdwiki_page import md_MainPage
 
 logger = logging.getLogger(__name__)
 

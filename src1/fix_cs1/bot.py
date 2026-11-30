@@ -40,7 +40,6 @@ def main() -> None:
     cat_members = CatDepth(cat, sitecode="www", family="mdwiki", depth=0, ns="all")
 
     for n, page in enumerate(cat_members):
-
         logger.info(f"n: {n}/{len(cat_members)} - Page: {page}")
         one_page(page)
 

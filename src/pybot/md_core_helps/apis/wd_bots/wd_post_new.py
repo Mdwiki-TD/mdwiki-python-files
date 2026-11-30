@@ -3,14 +3,12 @@
 
 python3 c9/pwb.py apis/wd_bots/wd_post_new
 
-from src.pybot.md_core_helps.apis.wd_bots.wd_post_new import post_it
-
 """
 
 import logging
 
-from src.pybot.md_core_helps.apis.sup.su_login import get_mwclient_site
-from src.pybot.md_core_helps.apis.user_accounts import password, username
+from ..sup.su_login import get_mwclient_site
+from ..user_accounts import password, username
 
 logger = logging.getLogger(__name__)
 

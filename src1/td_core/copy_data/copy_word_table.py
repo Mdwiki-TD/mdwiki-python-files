@@ -10,8 +10,9 @@ import logging
 import sys
 from pathlib import Path
 
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 from pymysql.converters import escape_string
+
+from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
 from src.pybot.td_core.td_dirs import paths
 
 logger = logging.getLogger(__name__)

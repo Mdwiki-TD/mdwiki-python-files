@@ -13,8 +13,8 @@ import logging
 import sys
 
 import wikitextparser as wtp
-
 from md_core.fix_cs1.archive_date_maker import make_archive_date, make_archive_date_and_url
+
 from src.pybot.mdwiki_api.mdwiki_page import CatDepth, NewApi, md_MainPage
 
 logger = logging.getLogger(__name__)
@@ -124,7 +124,6 @@ class OnePage:
         archive_date = gt_arg(temp, "archive-date") or gt_arg(temp, "archivedate")
 
         if archiveurl and not archive_date:
-
             archive_date = make_archive_date(archiveurl)
 
             if archive_date:
@@ -132,21 +131,18 @@ class OnePage:
 
                 self.param_added_plus("archive-date")
 
-
         chapterurl = gt_arg(temp, "chapter-url") or gt_arg(temp, "chapterurl")
 
         if not url and archiveurl and not chapterurl:
             found_it, archivedate, n_url, archiveurl = make_archive_date_and_url(archiveurl)
 
             if found_it:
-
                 temp.set_arg("url", n_url)
                 self.param_added_plus("url")
 
                 if not archive_date:
                     temp.set_arg("archive-date", archivedate)
                     self.param_added_plus("archive-date")
-
 
         return temp
 
@@ -155,7 +151,6 @@ class OnePage:
         parser = wtp.parse(text)
 
         for temp in parser.templates:
-
             temp_str = temp.string
 
             if not temp_str or temp_str.strip() == "":
@@ -210,7 +205,6 @@ class OnePage:
 
     def one_fix(self, temp, old_p, new_p) -> None:
         if temp.has_arg(old_p) and temp.has_arg(new_p):
-
             p1_value = gt_arg(temp, old_p)
             p2_value = gt_arg(temp, new_p)
 
@@ -239,7 +233,6 @@ class OnePage:
         parser = wtp.parse(text)
 
         for temp in parser.templates:
-
             temp_str = temp.string
 
             if not temp_str or temp_str.strip() == "":
@@ -250,7 +243,6 @@ class OnePage:
             # temp.rm_dup_args_safe()
 
         for temp in parser.templates:
-
             temp_str = temp.string
 
             if not temp_str or temp_str.strip() == "":
@@ -259,9 +251,7 @@ class OnePage:
             changed = False
 
             for arg in temp.arguments:
-
                 if arg.name.strip() in old_to_new_params:
-
                     old_name = arg.name.strip()
                     new_name = old_to_new_params[arg.name.strip()]
 

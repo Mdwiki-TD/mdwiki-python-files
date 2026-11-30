@@ -10,13 +10,13 @@ import logging
 import os
 from datetime import datetime
 
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.md_core_helps.apis import wikidataapi
-from src.pybot.md_core_helps.bots import en_to_md
-from src.pybot.md_core_helps.bots.check_title import valid_title
-from src.pybot.mdwiki_api.mdwiki_page import CatDepth
-from src.pybot.newapi import change_codes
-from src.pybot.td_core.td_dirs import paths
+from ...db.mdapi_sql.services import sql_for_mdwiki
+from ...md_core_helps.apis import wikidataapi
+from ...md_core_helps.bots import en_to_md
+from ...md_core_helps.bots.check_title import valid_title
+from ...mdwiki_api.mdwiki_page import CatDepth
+from ...newapi import change_codes
+from ...td_core.td_dirs import paths
 
 logger = logging.getLogger(__name__)
 

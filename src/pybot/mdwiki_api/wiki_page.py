@@ -7,8 +7,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from src.pybot.newapi import AllAPIS
-from src.pybot.newapi.client_wiki import bot_api
+from ..newapi import AllAPIS
+from ..newapi.client_wiki import bot_api
 
 logger = logging.getLogger(__name__)
 

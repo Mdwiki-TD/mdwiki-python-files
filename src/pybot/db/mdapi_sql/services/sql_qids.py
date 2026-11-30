@@ -4,7 +4,7 @@
 import logging
 from typing import Any
 
-from src.pybot.db.mdapi_sql.sql_td_bot import tf_sql_connect_dict
+from ..sql_td_bot import tf_sql_connect_dict
 
 logger = logging.getLogger(__name__)
 

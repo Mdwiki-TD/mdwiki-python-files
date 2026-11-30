@@ -15,9 +15,9 @@ import logging
 import re
 import sys
 
-from src.pybot.db.mdapi_sql.services import sql_qids, sql_qids_others
-from src.pybot.md_core_helps.bots.check_title import valid_title
-from src.pybot.mdwiki_api.mdwiki_page import NewApi, md_MainPage
+from ....db.mdapi_sql.services import sql_qids, sql_qids_others
+from ....md_core_helps.bots.check_title import valid_title
+from ....mdwiki_api.mdwiki_page import NewApi, md_MainPage
 
 logger = logging.getLogger(__name__)
 

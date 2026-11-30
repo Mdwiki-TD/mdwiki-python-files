@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 
 import requests
 import wikitextparser
+
 from src.pybot.md_core_helps.one_time.prior.json_en.lists import json_en_all
 from src.pybot.md_core_helps.one_time.prior.json_langs.lists import json_langs_by_langs
 from src.pybot.md_core_helps.one_time.priorviews.bots import helps
@@ -109,7 +110,6 @@ class FindInHistory:
         d = 0
 
         while continue_params != {} or d == 0:
-
             d += 1
 
             if continue_params:
@@ -246,10 +246,7 @@ def search_history(
     return ""
 
 
-
 if __name__ == "__main__":
-
     t = search_history("نكاف", "ar")
     logger.info(f"au: {t}")
     sys.exit()
-

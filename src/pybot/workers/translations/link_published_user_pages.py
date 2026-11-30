@@ -23,10 +23,10 @@ import sys
 
 import tqdm
 
-from src.pybot.check_titles_helps import find_pages_exists, get_new_target_log, wikipage
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.fix_user_pages.fix_it_db_new import work_in_new_tabs_to_db_new
-from src.pybot.fix_user_pages.user_bot import get_new_user
+from ...check_titles_helps import find_pages_exists, get_new_target_log, wikipage
+from ...db.mdapi_sql.services import sql_for_mdwiki
+from ...fix_user_pages.fix_it_db_new import work_in_new_tabs_to_db_new
+from ...fix_user_pages.user_bot import get_new_user
 
 logger = logging.getLogger(__name__)
 

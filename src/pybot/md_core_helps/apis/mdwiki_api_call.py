@@ -6,7 +6,7 @@
 import logging
 from typing import Any
 
-from src.pybot.mdwiki_api.mdwiki_page import NewApi, md_MainPage
+from ...mdwiki_api.mdwiki_page import NewApi, md_MainPage
 
 logger = logging.getLogger(__name__)
 

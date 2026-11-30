@@ -3,8 +3,8 @@
 
 python3 c9/pwb.py apis/cat_cach
 
-from src.pybot.md_core_helps.apis import cat_cach
-from src.pybot.md_core_helps.apis.cat_cach import cat_depth
+from ...md_core_helps.apis import cat_cach
+from ...md_core_helps.apis.cat_cach import cat_depth
 all_pages = cat_cach.from_cache()
 
 USED IN mdwiki-jobs.yaml
@@ -14,9 +14,9 @@ import logging
 import time
 from datetime import datetime
 
-from src.pybot.db.mdapi_sql.services import sql_for_mdwiki
-from src.pybot.md_core_helps.bots.check_title import valid_title
-from src.pybot.mdwiki_api.mdwiki_page import CatDepth
+from ...db.mdapi_sql.services import sql_for_mdwiki
+from ...md_core_helps.bots.check_title import valid_title
+from ...mdwiki_api.mdwiki_page import CatDepth
 
 logger = logging.getLogger(__name__)
 

@@ -16,8 +16,8 @@ USED IN mdwiki-jobs.yaml
 import logging
 import sys
 
-from src.pybot.db.mdapi_sql.services import sql_qids, sql_qids_others
-from src.pybot.mdwiki_api.mdwiki_page import NewApi
+from ...db.mdapi_sql.services import sql_qids, sql_qids_others
+from ...mdwiki_api.mdwiki_page import NewApi
 
 logger = logging.getLogger(__name__)
 
