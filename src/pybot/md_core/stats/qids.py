@@ -1,5 +1,4 @@
 """
-python3 c9/pwb.py md_core/stats/qids ask
 
 from md_core.stats.qids import qids_list
 

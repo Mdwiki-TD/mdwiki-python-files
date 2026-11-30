@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 """
-python3 c9/pwb.py td_core/copy_data/by_title/all_articles
 
 REPLACED BY update_category_members/worker.py
 """

@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 """
-python3 c9/pwb.py newupdater/medask -page:Haemophilus_influenzae
 python3 c9/pwb.py newupdater/medask -page:Crohn's_disease
 python3 c9/pwb.py newupdater/medask -newpages:1000
 python3 c9/pwb.py newupdater/medask -newpages:20000

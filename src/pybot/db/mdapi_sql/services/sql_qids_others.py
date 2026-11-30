@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 """
-python3 c9/pwb.py md_core/mdpy/sql_qids_others
 """
 
 import logging

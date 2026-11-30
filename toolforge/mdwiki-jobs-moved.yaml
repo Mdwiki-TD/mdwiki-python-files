@@ -1,0 +1,37 @@
+
+# Wednesday at 19:00
+- name: enpv
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py titles_data/enwiki_views"
+  schedule: "0 19 * * 3"
+  image: python3.13
+  emails: none
+
+# ===== Daily =====
+
+# daily at 05:45
+- name: count-data
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py titles_data/countrefs_and_words"
+  schedule: "45 5 * * *"
+  image: python3.13
+  emails: none
+
+# make views - daily at 07:00
+- name: views1
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py titles_data/sqlviews_new"
+  schedule: "0 7 * * *"
+  image: python3.13
+  emails: none
+
+# important - daily at 08:20
+- name: update-assessments
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py titles_data/update_assessments"
+  schedule: "20 8 * * *"
+  image: python3.13
+  emails: none
+
+# daily at 10:00
+- name: cach-jobs3
+  command: "$HOME/www/python/venv/bin/python3 c9/pwb.py td_core/wd_works/recheck"
+  schedule: "0 50 * * *"
+  image: python3.13
+  emails: none
