@@ -4,7 +4,7 @@
 
 ### get_red.py
 
-Resolves redirects in the local QID databases (`qids` and `qids_others`). It checks whether page titles stored in the database have become redirects on MDWiki, then either updates the title to the redirect target or removes duplicate entries where both the old and new titles already exist.
+Resolves redirects in the local QID databases (`qids` and `qids_others`). It checks whether page titles stored in the database have become redirects on `MDWiki.org`, then either updates the title to the redirect target or removes duplicate entries where both the old and new titles already exist.
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/get_red.py
@@ -12,7 +12,7 @@ $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/get_red.py
 
 ### check_titles.py
 
-Validates translated article targets across all Wikipedia language editions. For each `target` in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to `User:Mr. Ibrahem/tofix` on MDWiki.
+Validates translated article targets across all Wikipedia language editions. For each `target` in the `pages` table, it checks whether the target page still exists, has been deleted, or has become a redirect. It updates the database with new redirect targets and marks deleted pages, then posts a summary report to [`User:Mr. Ibrahem/tofix`](https://mdwiki.org/wiki/User:Mr._Ibrahem/tofix) on MDWiki.
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/td_core/db_work/check_titles.py
@@ -40,7 +40,7 @@ $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/fix_user_pages/bot.py
 
 ### io.py
 
-Retrieves the creation timestamp of every MDWiki page via the API and splits them into two groups: pages created before and after July 2020. It then updates `User:Mr. Ibrahem/pages` on MDWiki with a sortable table listing newer pages and providing import-history links for each.
+Retrieves the creation timestamp of every MDWiki page via the API and splits them into two groups: pages created before and after July 2020. It then updates [`User:Mr. Ibrahem/pages`](https://mdwiki.org/wiki/User:Mr._Ibrahem/pages) on MDWiki with a sortable table listing newer pages and providing import-history links for each.
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/md_core/updates/io.py
@@ -48,7 +48,7 @@ $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/md_core/updates/io.py
 
 ### listo.py
 
-Compares the articles listed on `WikiProjectMed:List` against `Category:RTT` to identify pages that are missing the RTT (Ready to Translate) category. It publishes the results — split into articles and redirects — to `User:Mr. Ibrahem/List` on MDWiki.
+Compares the articles listed on `WikiProjectMed:List` against `Category:RTT` to identify pages that are missing the RTT (Ready to Translate) category. It publishes the results — split into articles and redirects — to [`User:Mr. Ibrahem/List`](https://mdwiki.org/wiki/User:Mr._Ibrahem/List) on MDWiki.
 
 ```bash
 $HOME/www/python/venv/bin/python3 c9/pwb.py pybot/md_core/updates/listo.py
